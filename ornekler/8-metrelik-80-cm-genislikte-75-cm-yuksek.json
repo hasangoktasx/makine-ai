@@ -1,0 +1,14 @@
+{
+  "ad": "8-metrelik-80-cm-genislikte-75-cm-yuksek",
+  "cumle": "8 metrelik, 80 cm genişlikte, 75 cm yüksekte motorlu rulolu konveyör istiyorum. 120 kiloluk 80x60 santim kasalar gidecek, saatte 300 kasa.",
+  "paket": "rulolu_konveyor",
+  "boy": 8000,
+  "genislik": 800,
+  "yukseklik": 750,
+  "yuk": {
+    "kutle": 120,
+    "boy": 800,
+    "en": 600
+  },
+  "kapasite": 300
+}

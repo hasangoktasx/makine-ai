@@ -1,0 +1,426 @@
+{
+ "ad": "8-metrelik-80-cm-genislikte-75-cm-yuksek",
+ "paket": "Rulolu konveyör",
+ "istek": {
+  "ad": "8-metrelik-80-cm-genislikte-75-cm-yuksek",
+  "cumle": "8 metrelik, 80 cm genişlikte, 75 cm yüksekte motorlu rulolu konveyör istiyorum. 120 kiloluk 80x60 santim kasalar gidecek, saatte 300 kasa.",
+  "paket": "rulolu_konveyor",
+  "boy": 8000,
+  "genislik": 800,
+  "yukseklik": 750,
+  "yuk": {
+   "kutle": 120,
+   "boy": 800,
+   "en": 600
+  },
+  "kapasite": 300
+ },
+ "secim": "rulo Ø50x1.5, adım 200, yan profil UPN 100, ayak 60x60x3, açıklık ≤ 2000",
+ "basarili": true,
+ "turlar": [
+  {
+   "tur": 1,
+   "secim": "rulo Ø50x1.5, adım 200, yan profil UPN 80, ayak 60x60x3, açıklık ≤ 2000",
+   "kalan": [
+    "Parça çakışması (ortak hacim): 2 (sınır = 0)"
+   ],
+   "sure_sn": 1.7,
+   "duzeltme": "Yan profil yükseltildi: UPN 100 (rulo–travers çakışması)",
+   "parca": 93,
+   "hacim_testi": 84,
+   "mesafe_testi": 163
+  },
+  {
+   "tur": 2,
+   "secim": "rulo Ø50x1.5, adım 200, yan profil UPN 100, ayak 60x60x3, açıklık ≤ 2000",
+   "kalan": [],
+   "sure_sn": 1.3,
+   "duzeltme": null,
+   "parca": 93,
+   "hacim_testi": 82,
+   "mesafe_testi": 161
+  }
+ ],
+ "denetimler": [
+  {
+   "kod": "yuk_alti_rulo",
+   "ad": "Yükün altındaki rulo sayısı",
+   "deger": 4,
+   "sinir": "≥ 3",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "rulo_araligi",
+   "ad": "Rulolar arası boşluk (mm)",
+   "deger": 150,
+   "sinir": "≥ 10",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "yuk_genislik",
+   "ad": "Yük eni faydalı genişliğe sığıyor (mm)",
+   "deger": 600.0,
+   "sinir": "≤ 800",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "rulo_kapasite",
+   "ad": "Rulo yükü Ø50x1.5 (N)",
+   "deger": 441,
+   "sinir": "≤ 1356",
+   "sonuc": "GEÇTİ",
+   "aciklama": "Rulman C0 ve boru sehimi sınırı, 1.25 emniyet"
+  },
+  {
+   "kod": "kapasite",
+   "ad": "Gerçekleşen kapasite (adet/saat)",
+   "deger": 388,
+   "sinir": "≥ 300",
+   "sonuc": "GEÇTİ",
+   "aciklama": "Redüktör oranı 40, hat hızı 5.5 m/dk"
+  },
+  {
+   "kod": "motor",
+   "ad": "Gerekli motor gücü (kW)",
+   "deger": 0.127,
+   "sinir": "≤ 0.18",
+   "sonuc": "GEÇTİ",
+   "aciklama": "Servis katsayısı 1.4, verim 0.8"
+  },
+  {
+   "kod": "sehim",
+   "ad": "Yan profil sehimi UPN 100 (mm)",
+   "deger": 0.34,
+   "sinir": "≤ 3.85",
+   "sonuc": "GEÇTİ",
+   "aciklama": "Açıklık 1925 mm, basit mesnetli kabul"
+  },
+  {
+   "kod": "gerilme",
+   "ad": "Yan profil eğilme gerilmesi (MPa)",
+   "deger": 9.3,
+   "sinir": "≤ 157",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "delik_flans",
+   "ad": "Mil deliği – flanş arası et (mm)",
+   "deger": 7.4,
+   "sinir": "≥ 5",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "ayak_boy",
+   "ad": "Ayak boyu (mm)",
+   "deger": 633,
+   "sinir": "≥ 100",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "burkulma",
+   "ad": "Ayak burkulma emniyeti 60x60x3",
+   "deger": 241.0,
+   "sinir": "≥ 3",
+   "sonuc": "GEÇTİ",
+   "aciklama": "Ayak yükü 1993 N, K=2"
+  },
+  {
+   "kod": "narinlik",
+   "ad": "Ayak narinliği",
+   "deger": 54,
+   "sinir": "≤ 150",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "girisim",
+   "ad": "Parça çakışması (ortak hacim)",
+   "deger": 0,
+   "sinir": "= 0",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "askida",
+   "ad": "Zemine bağlanmayan parça",
+   "deger": 0,
+   "sinir": "= 0",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "zemin",
+   "ad": "En alt kot (mm)",
+   "deger": 0.0,
+   "sinir": "= 0",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "olcu_kot",
+   "ad": "Modelden ölçülen taşıma kotu (mm)",
+   "deger": 750.0,
+   "sinir": "= 750",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "olcu_boy",
+   "ad": "Modelden ölçülen şase boyu (mm)",
+   "deger": 8000.0,
+   "sinir": "= 8000",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "olcu_genislik",
+   "ad": "Modelden ölçülen şase iç genişliği (mm)",
+   "deger": 810.0,
+   "sinir": "≥ 800",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  },
+  {
+   "kod": "olcu_cikinti",
+   "ad": "Rulo şase üstünden taşıyor (mm)",
+   "deger": 3.0,
+   "sinir": "> 0",
+   "sonuc": "GEÇTİ",
+   "aciklama": ""
+  }
+ ],
+ "hesap": {
+  "L": 8000.0,
+  "W": 800.0,
+  "H": 750.0,
+  "d": 50,
+  "ds": 12,
+  "adim": 200,
+  "rulo_say": 40,
+  "x0": 100.0,
+  "rulo_kutle": 2.336,
+  "mil_boy": 846.0,
+  "yuk_adet": 9,
+  "yuk_kutle": 1080.0,
+  "hiz": 5.498,
+  "hiz_hedef": 6,
+  "kapasite": 388.079,
+  "rulo_devir": 35.0,
+  "oran": 40,
+  "kuvvet": 793.938,
+  "guc_mil": 0.073,
+  "guc_gerek": 0.127,
+  "motor_kw": 0.18,
+  "tork": 39.291,
+  "aciklik": 1925.0,
+  "sehim": 0.34,
+  "gerilme": 9.258,
+  "ust": 747.0,
+  "alt": 647.0,
+  "ayak_boy": 633.0,
+  "rulo_yuk": 441.45
+ },
+ "istasyonlar": [
+  150.0,
+  2075.0,
+  4000.0,
+  5925.0,
+  7850.0
+ ],
+ "zarf_mm": {
+  "boy": 8000,
+  "en": 1108,
+  "yukseklik": 796
+ },
+ "toplam_kg": 411.2,
+ "parca_sayisi": 93,
+ "malzeme_listesi": [
+  {
+   "tur": "profil",
+   "tanim": "UPN 100 yan profil, 40 mil delikli",
+   "boy_mm": 8000.0,
+   "adet": 2,
+   "birim_kg": 84.8,
+   "no": 1,
+   "toplam_kg": 169.6
+  },
+  {
+   "tur": "satinalma",
+   "tanim": "Tahrik rulosu Ø50x1.5, boru 800 mm, uzun mil Ø12",
+   "boy_mm": "",
+   "adet": 1,
+   "birim_kg": 2.74,
+   "no": 2,
+   "toplam_kg": 2.74,
+   "birim_tl": 550,
+   "toplam_tl": 550
+  },
+  {
+   "tur": "satinalma",
+   "tanim": "Rulo Ø50x1.5, boru 800 mm, mil Ø12, rulman 6001, çift dişli",
+   "boy_mm": "",
+   "adet": 39,
+   "birim_kg": 2.34,
+   "no": 3,
+   "toplam_kg": 91.26,
+   "birim_tl": 550,
+   "toplam_tl": 21450
+  },
+  {
+   "tur": "sac",
+   "tanim": "Taban plakası 120x120x8, 2xØ14",
+   "boy_mm": "",
+   "adet": 10,
+   "birim_kg": 0.88,
+   "no": 4,
+   "toplam_kg": 8.8
+  },
+  {
+   "tur": "profil",
+   "tanim": "Kutu profil 60x60x3 ayak",
+   "boy_mm": 633.0,
+   "adet": 10,
+   "birim_kg": 3.4,
+   "no": 5,
+   "toplam_kg": 34.0
+  },
+  {
+   "tur": "sac",
+   "tanim": "Başlık plakası 120x60x6",
+   "boy_mm": "",
+   "adet": 10,
+   "birim_kg": 0.34,
+   "no": 6,
+   "toplam_kg": 3.4
+  },
+  {
+   "tur": "profil",
+   "tanim": "Kutu profil 40x40x2 travers",
+   "boy_mm": 810.0,
+   "adet": 5,
+   "birim_kg": 1.93,
+   "no": 7,
+   "toplam_kg": 9.65
+  },
+  {
+   "tur": "profil",
+   "tanim": "Kutu profil 40x40x2 enine bağlantı",
+   "boy_mm": 800.0,
+   "adet": 5,
+   "birim_kg": 1.91,
+   "no": 8,
+   "toplam_kg": 9.55
+  },
+  {
+   "tur": "profil",
+   "tanim": "Kutu profil 40x40x2 boyuna bağlantı",
+   "boy_mm": 1865.0,
+   "adet": 8,
+   "birim_kg": 4.45,
+   "no": 9,
+   "toplam_kg": 35.6
+  },
+  {
+   "tur": "satinalma",
+   "tanim": "Delik milli redüktör i=40, Ø12 delik, çıkış 39 Nm",
+   "boy_mm": "",
+   "adet": 1,
+   "birim_kg": 6.75,
+   "no": 10,
+   "toplam_kg": 6.75,
+   "birim_tl": 9000,
+   "toplam_tl": 9000
+  },
+  {
+   "tur": "satinalma",
+   "tanim": "Elektrik motoru 0.18 kW, 4 kutup, IEC 63",
+   "boy_mm": "",
+   "adet": 1,
+   "birim_kg": 4.5,
+   "no": 11,
+   "toplam_kg": 4.5,
+   "birim_tl": 5500,
+   "toplam_tl": 5500
+  },
+  {
+   "tur": "sac",
+   "tanim": "Tork kolu 60x15x8.5",
+   "boy_mm": "",
+   "adet": 1,
+   "birim_kg": 0.06,
+   "no": 12,
+   "toplam_kg": 0.06
+  },
+  {
+   "boy_mm": "",
+   "tur": "satinalma",
+   "tanim": "Zincir halkası 08B-1 (1/2\"), rulodan ruloya",
+   "adet": 39,
+   "birim_kg": 0.35,
+   "no": 13,
+   "toplam_kg": 13.65,
+   "birim_tl": 180,
+   "toplam_tl": 7020
+  },
+  {
+   "boy_mm": "",
+   "tur": "satinalma",
+   "tanim": "Dübel M12x100",
+   "adet": 20,
+   "birim_kg": 0.08,
+   "no": 14,
+   "toplam_kg": 1.6,
+   "birim_tl": 35,
+   "toplam_tl": 700
+  },
+  {
+   "boy_mm": "",
+   "tur": "satinalma",
+   "tanim": "Cıvata takımı M10 (şase–ayak, travers)",
+   "adet": 60,
+   "birim_kg": 0.05,
+   "no": 15,
+   "toplam_kg": 3.0,
+   "birim_tl": 12,
+   "toplam_tl": 720
+  },
+  {
+   "boy_mm": "",
+   "tur": "satinalma",
+   "tanim": "Zincir muhafaza sacı 1.5 mm (çizilmedi)",
+   "adet": 1,
+   "birim_kg": 17.0,
+   "no": 16,
+   "toplam_kg": 17.0,
+   "birim_tl": 3600.0,
+   "toplam_tl": 3600.0
+  }
+ ],
+ "maliyet": {
+  "celik_kg": 270.7,
+  "malzeme_tl": 12241,
+  "satinalma_tl": 48540,
+  "iscilik_saat": 17.0,
+  "iscilik_tl": 11900,
+  "boya_tl": 4060,
+  "genel_gider_tl": 9209,
+  "kar_tl": 17190,
+  "teklif_tl": 103140,
+  "fiyati_olmayan": [],
+  "islem": {
+   "kesim": 30,
+   "delik": 140,
+   "lazer_parca": 21,
+   "kaynak_birlesim": 46,
+   "rulo_montaj": 40,
+   "tahrik_montaj": 1
+  },
+  "ornek_fiyat": true
+ }
+}

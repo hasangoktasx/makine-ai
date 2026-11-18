@@ -1,0 +1,11 @@
+﻿Profil;Kesim boyu (mm);Adet;Toplam (m)
+UPN 100 yan profil, 24 mil delikli;3000.0;2;6.0
+Kutu profil 60x60x3 ayak;883.0;6;5.3
+Kutu profil 40x40x2 travers;610.0;3;1.83
+Kutu profil 40x40x2 enine bağlantı;600.0;3;1.8
+Kutu profil 40x40x2 boyuna bağlantı;1290.0;4;5.16
+
+Delik ve işleme notları
+UPN 100 yan profil: gövdede 24 delik, ilk delik baştan 62.5 mm, adım 125 mm, delik ekseni profil altından 73 mm.
+İlk delik (tahrik rulosu) Ø20.2, diğerleri Ø15.2.
+Sağ ve sol profil ayna simetriğidir.

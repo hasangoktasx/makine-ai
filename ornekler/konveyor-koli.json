@@ -1,0 +1,10 @@
+{
+  "ad": "konveyor-koli",
+  "cumle": "6 metre boyunda, 600 mm genişliğinde, 800 mm yüksekliğinde tahrikli rulolu konveyör. 50 kiloluk 400x600 koliler taşınacak, saatte 600 koli.",
+  "paket": "rulolu_konveyor",
+  "boy": 6000,
+  "genislik": 600,
+  "yukseklik": 800,
+  "yuk": { "kutle": 50, "boy": 400, "en": 600 },
+  "kapasite": 600
+}

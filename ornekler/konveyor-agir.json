@@ -1,0 +1,10 @@
+{
+  "ad": "konveyor-agir",
+  "cumle": "12 metre boyunda, 1000 mm genişliğinde, 600 mm yüksekliğinde tahrikli rulolu konveyör. 800 kiloluk 1200x1000 paletler taşınacak, saatte 120 palet.",
+  "paket": "rulolu_konveyor",
+  "boy": 12000,
+  "genislik": 1000,
+  "yukseklik": 600,
+  "yuk": { "kutle": 800, "boy": 1200, "en": 1000 },
+  "kapasite": 120
+}

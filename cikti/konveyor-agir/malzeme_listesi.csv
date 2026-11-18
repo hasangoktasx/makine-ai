@@ -1,0 +1,17 @@
+﻿No;Tür;Tanım;Boy (mm);Adet;Birim kg;Toplam kg;Birim TL (örnek);Toplam TL (örnek)
+1;profil;UPN 100 yan profil, 60 mil delikli;12000.0;2;127.2;254.4;;
+2;satinalma;Tahrik rulosu Ø60x2, boru 1000 mm, uzun mil Ø15;;1;4.86;4.86;700;700
+3;satinalma;Rulo Ø60x2, boru 1000 mm, mil Ø15, rulman 6002, çift dişli;;59;4.46;263.14;700;41300
+4;sac;Taban plakası 120x120x8, 2xØ14;;14;0.88;12.32;;
+5;profil;Kutu profil 60x60x3 ayak;483.0;14;2.59;36.26;;
+6;sac;Başlık plakası 120x60x6;;14;0.34;4.76;;
+7;profil;Kutu profil 40x40x2 travers;1010.0;7;2.41;16.87;;
+8;profil;Kutu profil 40x40x2 enine bağlantı;1000.0;7;2.39;16.73;;
+9;profil;Kutu profil 40x40x2 boyuna bağlantı;1890.0;12;4.51;54.12;;
+10;satinalma;Delik milli redüktör i=40, Ø15 delik, çıkış 240 Nm;;1;21.0;21.0;17000;17000
+11;satinalma;Elektrik motoru 1.1 kW, 4 kutup, IEC 90S;;1;14.0;14.0;10500;10500
+12;sac;Tork kolu 60x15x8.5;;1;0.06;0.06;;
+13;satinalma;"Zincir halkası 08B-1 (1/2""), rulodan ruloya";;59;0.35;20.65;180;10620
+14;satinalma;Dübel M12x100;;28;0.08;2.24;35;980
+15;satinalma;Cıvata takımı M10 (şase–ayak, travers);;84;0.05;4.2;12;1008
+16;satinalma;Zincir muhafaza sacı 1.5 mm (çizilmedi);;1;25.4;25.4;5400.0;5400.0

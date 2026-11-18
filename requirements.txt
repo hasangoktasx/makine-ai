@@ -1,0 +1,6 @@
+# Windows'ta Python 3.14 ile denenen sürümler
+build123d==0.13.0
+reportlab==5.1.0
+pillow>=12
+pypdf>=6
+playwright>=1.60    # yalnız arayüz testleri için; kurulu Chrome'u kullanır

@@ -1,0 +1,17 @@
+WARNING: Cache entry deserialization failed, entry ignored
+WARNING: Cache entry deserialization failed, entry ignored
+WARNING: Cache entry deserialization failed, entry ignored
+WARNING: Cache entry deserialization failed, entry ignored
+WARNING: Cache entry deserialization failed, entry ignored
+WARNING: Cache entry deserialization failed, entry ignored
+WARNING: Connection timed out while downloading.
+WARNING: Attempting to resume incomplete download (8.1 MB/8.4 MB, attempt 1)
+WARNING: Connection timed out while downloading.
+WARNING: Attempting to resume incomplete download (4.7 MB/4.9 MB, attempt 1)
+WARNING: Connection timed out while downloading.
+WARNING: Attempting to resume incomplete download (37.2 MB/37.4 MB, attempt 1)
+WARNING: Connection timed out while downloading.
+WARNING: Attempting to resume incomplete download (6.0 MB/6.3 MB, attempt 1)
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: C:\Users\hgoadm\makine-ai\.venv\Scripts\python.exe -m pip install --upgrade pip

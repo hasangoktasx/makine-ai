@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasarım Motoru</title>
+<style>
+  :root { --bg:#14171b; --panel:#1c2026; --panel2:#232830; --line:#2e353e; --ink:#e6e9ed; --dim:#8c96a3; --ok:#3fb27f; --bad:#e5604d; --warn:#e0a93f; --acc:#5aa9e6; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  #sol > * { flex-shrink:0; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 "Segoe UI",system-ui,sans-serif; }
+  #wrap { display:grid; grid-template-columns:350px 1fr 450px; height:100vh; }
+  aside { background:var(--panel); overflow:auto; padding:14px 16px 30px; }
+  #sol { border-right:1px solid var(--line); display:flex; flex-direction:column; gap:12px; }
+  #sag { border-left:1px solid var(--line); }
+  #orta { position:relative; min-width:0; }
+  canvas { display:block; width:100%; height:100%; }
+  h1 { font-size:15px; margin:0; letter-spacing:.02em; }
+  h1 small { display:block; color:var(--dim); font-weight:400; font-size:12px; margin-top:2px; }
+  h2 { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin:20px 0 8px; font-weight:600; }
+  #sol h2 { margin:4px 0 0; }
+  textarea, input { width:100%; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:6px; font:inherit; padding:8px 10px; }
+  textarea { height:92px; resize:vertical; }
+  textarea:focus, input:focus { outline:1px solid var(--acc); border-color:var(--acc); }
+  button { background:var(--acc); color:#0d1116; border:0; border-radius:6px; padding:9px 12px; font:inherit; font-weight:600; cursor:pointer; width:100%; }
+  button.ikincil { background:var(--panel2); color:var(--ink); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .alan { display:grid; grid-template-columns:1fr 96px 46px; gap:6px; align-items:center; margin-bottom:5px; font-size:13px; }
+  .alan input { padding:5px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  .alan span.b { color:var(--dim); font-size:12px; }
+  .alan.bos input { border-color:var(--warn); }
+  #sohbet { display:flex; flex-direction:column; gap:6px; font-size:13px; }
+  .msj { border-radius:8px; padding:7px 10px; border:1px solid var(--line); }
+  .msj.ben { background:var(--panel2); }
+  .msj.sis { color:var(--dim); }
+  .msj.uyari { border-color:var(--warn); color:var(--warn); }
+  .msj.hata { border-color:var(--bad); color:var(--bad); }
+  .msj.iyi { border-color:var(--ok); color:var(--ok); }
+  #durum { position:absolute; left:16px; bottom:14px; padding:8px 12px; border-radius:8px; font-weight:600; background:rgba(20,23,27,.85); border:1px solid var(--line); }
+  #bos { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--dim); text-align:center; padding:40px; pointer-events:none; font-size:15px; line-height:1.7; }
+  .kutu { border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin-bottom:7px; }
+  .tur b { color:var(--acc); } .tur .x { color:var(--bad); } .tur .duz { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td,th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { color:var(--dim); font-weight:500; font-size:11px; }
+  td.s { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .rozet { display:inline-block; min-width:50px; text-align:center; font-size:11px; font-weight:700; border-radius:4px; padding:1px 5px; }
+  .GEÇTİ { background:rgba(63,178,127,.16); color:var(--ok); } .KALDI { background:rgba(229,96,77,.18); color:var(--bad); } .UYARI { background:rgba(224,169,63,.18); color:var(--warn); }
+  .buyuk { font-size:22px; font-weight:700; }
+  .not { color:var(--warn); font-size:12px; margin-top:6px; }
+  .dim { color:var(--dim); }
+  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+  .dosya { display:block; padding:5px 0; border-bottom:1px solid var(--line); }
+  #resim { width:100%; background:#fff; border-radius:6px; display:block; }
+  @media (max-width:1100px) { #wrap { grid-template-columns:1fr; height:auto; } #orta { height:55vh; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="wrap">
+  <aside id="sol">
+    <h1>Tasarım Motoru <small>Rulolu konveyör · ihtiyaçtan teklife</small></h1>
+    <h2>Ne lazım?</h2>
+    <textarea id="cumle" placeholder="Örnek: 6 metre boyunda, 60 cm genişlikte, 80 cm yüksekte motorlu rulolu konveyör. 50 kiloluk 40x60 koliler taşınacak, saatte 600 koli."></textarea>
+    <button id="gonder">Anla ve tasarla</button>
+    <h2>Değerler</h2>
+    <div id="form"></div>
+    <button id="yeniden" class="ikincil">Bu değerlerle tasarla</button>
+    <div class="dim" style="font-size:12px">Cümle yazmadan da kullanılır: değerleri doldurup alttaki düğmeye basın. Tasarım çıktıktan sonra cümle kutusuna değişiklik yazabilirsiniz ("yüksekliği 90 cm yap").</div>
+    <h2>Günlük</h2>
+    <div id="sohbet"></div>
+  </aside>
+  <div id="orta">
+    <div id="bos">İhtiyacı soldaki kutuya yazın.<br>Sistem hesabı yapar, modeli kurar, kendi hatasını düzeltir<br>ve teknik resimle teklifi çıkarır.</div>
+    <div id="durum" hidden></div>
+  </div>
+  <aside id="sag"><div class="dim">Sonuçlar burada görünecek.</div></aside>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const $ = id => document.getElementById(id);
+const tl = n => new Intl.NumberFormat('tr-TR').format(n) + ' TL';
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const BIRIM = { boy_mm:'mm', genislik_mm:'mm', yukseklik_mm:'mm', yuk_kutle_kg:'kg', yuk_boy_mm:'mm', yuk_en_mm:'mm', kapasite_adet_saat:'adet/sa', hiz_m_dk:'m/dk' };
+
+// ---------- 3B sahne
+const orta = $('orta');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+orta.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1e23);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x30343a, 1.5));
+const isik = new THREE.DirectionalLight(0xffffff, 2.2); isik.position.set(3, 6, 4); scene.add(isik);
+const dolgu = new THREE.DirectionalLight(0xffffff, 0.8); dolgu.position.set(-4, 2, -3); scene.add(dolgu);
+let grup = null;
+function boyutla() { const w = orta.clientWidth, h = orta.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', boyutla); boyutla();
+(function dongu() { requestAnimationFrame(dongu); controls.update(); renderer.render(scene, camera); })();
+
+function modelYukle(url) {
+  return new Promise((coz, red) => new GLTFLoader().load(url, gltf => {
+    if (grup) scene.remove(grup);
+    grup = new THREE.Group();
+    const model = gltf.scene;
+    model.traverse(o => {
+      if (!o.isMesh) return;
+      const renk = o.material.color ? o.material.color.clone() : new THREE.Color(0x9aa0a6);
+      o.material = new THREE.MeshStandardMaterial({ color:renk, metalness:0.15, roughness:0.55 });
+      o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), new THREE.LineBasicMaterial({ color:0x0d0f12, transparent:true, opacity:0.55 })));
+    });
+    grup.add(model);
+    const kutu = new THREE.Box3().setFromObject(model);
+    const merkez = kutu.getCenter(new THREE.Vector3()), boyut = kutu.getSize(new THREE.Vector3());
+    const zemin = new THREE.GridHelper(Math.max(boyut.x, boyut.z) * 2.2, 40, 0x3a424c, 0x272c33);
+    zemin.position.set(merkez.x, kutu.min.y, merkez.z); grup.add(zemin);
+    scene.add(grup);
+    const yaricap = boyut.length() / 2;
+    const dikey = THREE.MathUtils.degToRad(camera.fov), yatay = 2 * Math.atan(Math.tan(dikey / 2) * camera.aspect);
+    const r = yaricap / Math.sin(Math.min(dikey, yatay) / 2) * 1.02;
+    const yon = new THREE.Vector3(-0.62, 0.42, 0.78).normalize();
+    camera.position.copy(merkez).addScaledVector(yon, r);
+    camera.near = r / 200; camera.far = r * 50; camera.updateProjectionMatrix();
+    controls.target.copy(merkez); controls.update();
+    window.__model = { boyut: boyut.toArray(), parca: model.children.length };
+    coz();
+  }, undefined, red));
+}
+
+// ---------- form ve sohbet
+const alanlar = await (await fetch('/api/alanlar')).json();
+$('form').innerHTML = Object.entries(alanlar).map(([k, a]) =>
+  `<label class="alan" data-k="${k}"><span>${esc(a.ad)}${a.zorunlu ? '' : ' <span class="b">(isteğe bağlı)</span>'}</span><input inputmode="decimal" id="f_${k}"><span class="b">${BIRIM[k] || ''}</span></label>`).join('');
+let tasarimVar = false, sonCumle = '';
+
+function formuOku() {
+  const d = {};
+  for (const k of Object.keys(alanlar)) { const v = $('f_' + k).value.trim().replace(',', '.'); d[k] = v === '' ? null : Number(v); }
+  return d;
+}
+function formuDoldur(d) {
+  for (const k of Object.keys(alanlar)) {
+    $('f_' + k).value = d[k] ?? '';
+    $('f_' + k).closest('.alan').classList.toggle('bos', alanlar[k].zorunlu && d[k] == null);
+  }
+}
+function msj(sinif, html) { const e = document.createElement('div'); e.className = 'msj ' + sinif; e.innerHTML = html; $('sohbet').append(e); e.scrollIntoView({ block:'nearest' }); return e; }
+let sayac = null;
+function durum(metin, renk) {
+  clearInterval(sayac); const d = $('durum');
+  if (!metin) { d.hidden = true; return; }
+  d.hidden = false; d.style.color = renk || 'var(--ink)';
+  if (renk) { d.textContent = metin; return; }
+  const t0 = Date.now(); const yaz = () => d.textContent = `${metin} ${Math.round((Date.now() - t0) / 1000)} sn`; yaz(); sayac = setInterval(yaz, 1000);
+}
+function kilit(k) { $('gonder').disabled = k; $('yeniden').disabled = k; }
+async function post(yol, veri) {
+  const y = await fetch(yol, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(veri) });
+  const j = await y.json();
+  if (j.sunucu_hatasi) throw new Error(j.sunucu_hatasi);
+  return j;
+}
+
+async function cumleGonder() {
+  const cumle = $('cumle').value.trim(); if (!cumle) return;
+  kilit(true); msj('ben', esc(cumle)); sonCumle = tasarimVar ? sonCumle + ' | ' + cumle : cumle;
+  try {
+    durum(tasarimVar ? 'Değişiklik anlaşılıyor…' : 'Cümle anlaşılıyor…');
+    const a = await post('/api/anla', { cumle, mevcut: tasarimVar ? formuOku() : null });
+    formuDoldur(a.degerler);
+    msj('sis', `Dil modeli ${a.sure} sn'de çözdü. Değerler aşağıdaki forma yazıldı.`);
+    if (a.hata.length) { msj('hata', 'Makul olmayan değer:<br>' + a.hata.map(esc).join('<br>')); durum(''); return; }
+    if (a.eksik.length) { msj('uyari', 'Eksik bilgi var, tahmin etmedim. Lütfen yazın ya da formu doldurun:<br>• ' + a.eksik.map(esc).join('<br>• ')); durum(''); return; }
+    $('cumle').value = '';
+    await tasarla();
+  } catch (e) { msj('hata', 'Hata: ' + esc(e.message)); durum(''); }
+  finally { kilit(false); }
+}
+
+async function tasarla() {
+  kilit(true);
+  try {
+    durum('Hesap yapılıyor, model kuruluyor ve denetleniyor…');
+    const s = await post('/api/tasarla', { degerler: formuOku(), cumle: sonCumle });
+    if (!s.tamam) {
+      if (s.hata.length) msj('hata', 'Makul olmayan değer:<br>' + s.hata.map(esc).join('<br>'));
+      if (s.eksik.length) msj('uyari', 'Eksik bilgi:<br>• ' + s.eksik.map(esc).join('<br>• '));
+      durum(''); return;
+    }
+    const r = s.rapor;
+    $('bos').hidden = true;
+    await modelYukle(s.klasor + 'model.glb?' + Date.now());
+    sonucYaz(r, s.klasor);
+    tasarimVar = true;
+    $('gonder').textContent = 'Değişikliği uygula';
+    $('cumle').placeholder = 'Değişiklik yazın. Örnek: yüksekliği 90 cm yap, kapasite saatte 900 olsun.';
+    const gecen = r.denetimler.filter(d => d.sonuc === 'GEÇTİ').length;
+    msj(r.basarili ? 'iyi' : 'hata', `${r.basarili ? '✓' : '✗'} ${r.turlar.length} turda bitti: ${gecen}/${r.denetimler.length} denetim geçti. ${r.parca_sayisi} parça, ${r.toplam_kg} kg. (tasarım ${r.sure.tasarim} sn, çıktılar ${r.sure.cikti} sn)`);
+    durum(r.basarili ? `✓ ${r.denetimler.length} denetimin tamamı geçti` : '✗ Denetimden kaldı', r.basarili ? 'var(--ok)' : 'var(--bad)');
+  } catch (e) { msj('hata', 'Hata: ' + esc(e.message)); durum(''); }
+  finally { kilit(false); }
+}
+
+function sonucYaz(r, kok) {
+  const h = r.hesap, m = r.maliyet;
+  let html = `<h2 style="margin-top:0">Kendini düzeltme döngüsü</h2>`;
+  for (const t of r.turlar) {
+    html += `<div class="kutu tur"><b>Tur ${t.tur}</b> <span class="dim">· ${t.asama === 'hesap' ? 'hesap denetimi' : `${t.parca} parça · ${t.hacim_testi} çakışma testi`} · ${t.sure_sn} sn</span><br><span class="dim">${esc(t.secim)}</span>`;
+    for (const k of t.kalan) html += `<div class="x">✗ ${esc(k)}</div>`;
+    if (t.duzeltme) html += `<div class="duz">→ ${esc(t.duzeltme)}</div>`;
+    if (!t.kalan.length) html += `<div style="color:var(--ok)">✓ Tüm denetimler geçti</div>`;
+    html += `</div>`;
+  }
+  html += `<h2>Mühendislik sonucu</h2><table>` + r.ozellikler.map(([a, d]) => `<tr><td class="dim">${esc(a)}</td><td>${esc(d)}</td></tr>`).join('') +
+    `<tr><td class="dim">Dış ölçü</td><td>${r.zarf_mm.boy} × ${r.zarf_mm.en} × ${r.zarf_mm.yukseklik} mm</td></tr><tr><td class="dim">Ağırlık</td><td>${r.toplam_kg} kg, ${r.parca_sayisi} parça</td></tr></table>`;
+  html += `<h2>Teknik resim</h2><a href="${kok}teknik_resim.pdf" target="_blank"><img id="resim" src="${kok}teknik_resim.svg?${Date.now()}" alt="Teknik resim"></a>`;
+  html += `<h2>Teklif özeti</h2><div class="kutu"><div class="buyuk">${tl(m.teklif_tl)} <span class="dim" style="font-size:12px;font-weight:400">+ KDV</span></div><table>
+    <tr><td>Çelik malzeme (${m.celik_kg} kg)</td><td class="s">${tl(m.malzeme_tl)}</td></tr><tr><td>Satın alma</td><td class="s">${tl(m.satinalma_tl)}</td></tr>
+    <tr><td>İşçilik (${m.iscilik_saat} saat)</td><td class="s">${tl(m.iscilik_tl)}</td></tr><tr><td>Boya</td><td class="s">${tl(m.boya_tl)}</td></tr>
+    <tr><td>Genel gider + kâr</td><td class="s">${tl(m.genel_gider_tl + m.kar_tl)}</td></tr></table>
+    <div class="not">Fiyatlar örnek değerdir, gerçek değil. fiyatlar.json kendi alış fiyatlarınızla doldurulmalı.</div></div>`;
+  html += `<h2>Dosyalar</h2><div class="kutu">` + r.dosyalar.map(d => `<a class="dosya" href="${kok}${d.dosya}" target="_blank">${esc(d.ad)}</a>`).join('') + `</div>`;
+  html += `<h2>Denetimler (${r.denetimler.length})</h2><table>`;
+  for (const d of r.denetimler) html += `<tr><td><span class="rozet ${d.sonuc}">${d.sonuc}</span></td><td>${esc(d.ad)}<div class="dim">${esc(d.aciklama)}</div></td><td class="s">${esc(d.deger)}<div class="dim">${esc(d.sinir)}</div></td></tr>`;
+  html += `</table><h2>Malzeme listesi</h2><table><tr><th>#</th><th>Tanım</th><th>Boy</th><th>Adet</th><th>kg</th></tr>`;
+  for (const e of r.malzeme_listesi) html += `<tr><td>${e.no}</td><td>${esc(e.tanim)}</td><td class="s">${e.boy_mm}</td><td class="s">${e.adet}</td><td class="s">${e.toplam_kg}</td></tr>`;
+  html += `</table><h2>Varsayımlar</h2><div class="dim" style="font-size:13px">` + r.varsayimlar.map(v => '• ' + esc(v)).join('<br>') + `</div>`;
+  $('sag').innerHTML = html; $('sag').scrollTop = 0;
+}
+
+$('gonder').onclick = cumleGonder;
+$('yeniden').onclick = () => { if (!sonCumle) sonCumle = 'Formdan girilen değerler'; tasarla(); };
+$('cumle').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) cumleGonder(); });
+window.__hazir = true;
+</script>
+</body>
+</html>

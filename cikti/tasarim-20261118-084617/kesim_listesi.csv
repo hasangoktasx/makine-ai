@@ -1,0 +1,11 @@
+﻿Profil;Kesim boyu (mm);Adet;Toplam (m)
+UPN 140 yan profil, 60 mil delikli;12000.0;2;24.0
+Kutu profil 60x60x3 ayak;443.0;14;6.2
+Kutu profil 40x40x2 travers;1010.0;7;7.07
+Kutu profil 40x40x2 enine bağlantı;1010.0;7;7.07
+Kutu profil 40x40x2 boyuna bağlantı;1890.0;12;22.68
+
+Delik ve işleme notları
+UPN 140 yan profil: gövdede 60 delik, ilk delik baştan 100 mm, adım 200 mm, delik ekseni profil altından 98.5 mm.
+İlk delik (tahrik rulosu) Ø40.2, diğerleri Ø20.2.
+Sağ ve sol profil ayna simetriğidir.

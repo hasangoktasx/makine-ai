@@ -1,0 +1,18 @@
+﻿No;Tür;Tanım;Boy (mm);Adet;Birim kg;Toplam kg;Birim TL (örnek);Toplam TL (örnek)
+1;profil;UPN 100 yan profil, 48 mil delikli;6000.0;2;63.6;127.2;;
+2;satinalma;Tahrik rulosu Ø60x2, boru 600 mm, canlı mil Ø20;;1;3.16;3.16;700;700
+3;satinalma;Rulo Ø60x2, boru 600 mm, mil Ø15, rulman 6002, çift dişli;;47;2.76;129.72;700;32900
+4;sac;Taban plakası 120x120x8, 2xØ14;;8;0.88;7.04;;
+5;profil;Kutu profil 60x60x3 ayak;683.0;8;3.67;29.36;;
+6;sac;Başlık plakası 120x60x6;;8;0.34;2.72;;
+7;profil;Kutu profil 40x40x2 travers;610.0;4;1.46;5.84;;
+8;profil;Kutu profil 40x40x2 enine bağlantı;600.0;4;1.43;5.72;;
+9;profil;Kutu profil 40x40x2 boyuna bağlantı;1840.0;6;4.39;26.34;;
+10;satinalma;Delik milli redüktör i=40, Ø20 delik, çıkış 39 Nm;;1;6.75;6.75;9000;9000
+11;satinalma;Elektrik motoru 0.18 kW, 4 kutup, IEC 63;;1;4.5;4.5;5500;5500
+12;sac;Tork kolu 60x15x8.5;;1;0.06;0.06;;
+13;satinalma;"Zincir halkası 08B-1 (1/2""), rulodan ruloya";;47;0.35;16.45;180;8460
+14;satinalma;Flanşlı yataklı rulman, Ø20 mil (tahrik rulosu, çizilmedi);;2;0.6;1.2;450;900
+15;satinalma;Dübel M12x100;;16;0.08;1.28;35;560
+16;satinalma;Cıvata takımı M10 (şase–ayak, travers);;48;0.05;2.4;12;576
+17;satinalma;Zincir muhafaza sacı 1.5 mm (çizilmedi);;1;12.7;12.7;2700.0;2700.0
