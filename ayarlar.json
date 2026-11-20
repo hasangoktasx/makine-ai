@@ -1,7 +1,13 @@
 {
   "_not": "Dil modeli ayarı. Kendi sunucumuzdaki Ollama (stok-llm konteyneri) SSH üzerinden kullanılır; veri dışarı çıkmaz, ücret yoktur. Ollama yalnızca sunucunun 127.0.0.1'ini dinlediği için istek ssh ile iletilir. Yerel Ollama için: saglayici 'ollama', adres 'http://127.0.0.1:11434'.",
   "saglayici": "ollama-ssh",
-  "ssh": ["cerbel@31.210.40.236", "-p", "2222"],
+  "ssh": [
+    "cerbel@31.210.40.236",
+    "-p",
+    "2222"
+  ],
   "adres": "http://127.0.0.1:11434",
-  "model": "qwen3:8b"
+  "model": "qwen3:8b",
+  "serbest_model": "openrouter:anthropic/claude-sonnet-5.5",
+  "_serbest_not": "Serbest tasarım (hazır ailesi olmayan makine) bu modelle yazılır. Anahtar ~/.openrouter_anahtar dosyasında. 18.11.2026 ölçümü: Sonnet 5.5, DeepSeek V4 Pro ve Grok 4.7 dört testin dördünü geçti; Sonnet en hızlısı (7-14 sn)."
 }

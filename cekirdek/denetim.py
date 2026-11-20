@@ -2,6 +2,10 @@
 
 - girişim: iki katının ortak hacmi var mı (parçalar birbirinin içine girmiş mi)
 - askıda parça: zemine temas zinciriyle bağlanmayan parça var mı
+
+Denetim her parçanın sade şekline bakar (Parca.kaba): dişli dişleri, bakla konturu gibi ayrıntı aynı zarfı
+dolduran temiz katıyla temsil edilir. Bağlantı elemanları (cıvata, pul, dübel; Parca.donanim) deliklerine
+göre yerleştirildiği için ortak hacim testine girmez; yalnız kutusu değen parçalara bağlı sayılır.
 """
 
 
@@ -33,7 +37,7 @@ def _uzaklik(a, b):
 def geometri_denetimi(parcalar, temas_tol=0.5, hacim_esik=1.0):
     """(girisimler, askidakiler, istatistik) döndürür."""
     n = len(parcalar)
-    kutular = [_kutu(p.sekil) for p in parcalar]
+    kutular = [_kutu(p.kaba()) for p in parcalar]
     girisim = []
     komsu = {i: set() for i in range(n)}
     bool_say = uzak_say = 0
@@ -42,7 +46,11 @@ def geometri_denetimi(parcalar, temas_tol=0.5, hacim_esik=1.0):
         for j in range(i + 1, n):
             if not _ortusur(kutular[i], kutular[j], temas_tol):
                 continue
-            a, b = parcalar[i].sekil, parcalar[j].sekil
+            if parcalar[i].donanim or parcalar[j].donanim:
+                komsu[i].add(j)
+                komsu[j].add(i)
+                continue
+            a, b = parcalar[i].kaba(), parcalar[j].kaba()
             uzak_say += 1
             if _uzaklik(a, b) <= temas_tol:
                 komsu[i].add(j)
@@ -72,4 +80,7 @@ def geometri_denetimi(parcalar, temas_tol=0.5, hacim_esik=1.0):
         min(k[0] for k in kutular), min(k[1] for k in kutular), min(k[2] for k in kutular),
         max(k[3] for k in kutular), max(k[4] for k in kutular), max(k[5] for k in kutular),
     )
-    return girisim, askida, dict(parca=n, mesafe_testi=uzak_say, hacim_testi=bool_say, zarf=zarf)
+    # Temas çizgesi: hangi parça hangisine değiyor. Arayüzün inceleme görünümü bir parçaya tıklanınca
+    # yalnız onu ve bağlı olduğu parçaları göstermek için bunu kullanır.
+    baglanti = {parcalar[i].ad: sorted(parcalar[j].ad for j in komsu[i]) for i in range(n)}
+    return girisim, askida, dict(parca=n, mesafe_testi=uzak_say, hacim_testi=bool_say, zarf=zarf, komsu=baglanti)

@@ -4,56 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tasarım Motoru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#14171b; --panel:#1c2026; --panel2:#232830; --line:#2e353e; --ink:#e6e9ed; --dim:#8c96a3; --ok:#3fb27f; --bad:#e5604d; --warn:#e0a93f; --acc:#5aa9e6; }
+  :root {
+    --kagit:#f6f6f4; --panel:#ffffff; --murekkep:#15171a; --ikincil:#5b626b; --cizgi:#d9dcdf; --cizgi2:#eceeef;
+    --sari:#f2b200; --sari-acik:#fdf3d0; --iyi:#1a7a4c; --kotu:#b3261e; --uyari:#8a5a00;
+    --yazi:"Barlow","Bahnschrift","DIN Alternate",system-ui,sans-serif; --dar:"Barlow Semi Condensed","Bahnschrift","DIN Condensed",system-ui,sans-serif;
+  }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
-  #sol > * { flex-shrink:0; }
-  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 "Segoe UI",system-ui,sans-serif; }
-  #wrap { display:grid; grid-template-columns:350px 1fr 450px; height:100vh; }
-  aside { background:var(--panel); overflow:auto; padding:14px 16px 30px; }
-  #sol { border-right:1px solid var(--line); display:flex; flex-direction:column; gap:12px; }
-  #sag { border-left:1px solid var(--line); }
-  #orta { position:relative; min-width:0; }
-  canvas { display:block; width:100%; height:100%; }
-  h1 { font-size:15px; margin:0; letter-spacing:.02em; }
-  h1 small { display:block; color:var(--dim); font-weight:400; font-size:12px; margin-top:2px; }
-  h2 { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin:20px 0 8px; font-weight:600; }
-  #sol h2 { margin:4px 0 0; }
-  textarea, input { width:100%; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:6px; font:inherit; padding:8px 10px; }
-  textarea { height:92px; resize:vertical; }
-  textarea:focus, input:focus { outline:1px solid var(--acc); border-color:var(--acc); }
-  button { background:var(--acc); color:#0d1116; border:0; border-radius:6px; padding:9px 12px; font:inherit; font-weight:600; cursor:pointer; width:100%; }
-  button.ikincil { background:var(--panel2); color:var(--ink); border:1px solid var(--line); }
-  button:disabled { opacity:.5; cursor:wait; }
-  .alan { display:grid; grid-template-columns:1fr 96px 46px; gap:6px; align-items:center; margin-bottom:5px; font-size:13px; }
-  .alan input { padding:5px 8px; text-align:right; font-variant-numeric:tabular-nums; }
-  .alan span.b { color:var(--dim); font-size:12px; }
-  .alan.bos input { border-color:var(--warn); }
-  #sohbet { display:flex; flex-direction:column; gap:6px; font-size:13px; }
-  .msj { border-radius:8px; padding:7px 10px; border:1px solid var(--line); }
-  .msj.ben { background:var(--panel2); }
-  .msj.sis { color:var(--dim); }
-  .msj.uyari { border-color:var(--warn); color:var(--warn); }
-  .msj.hata { border-color:var(--bad); color:var(--bad); }
-  .msj.iyi { border-color:var(--ok); color:var(--ok); }
-  #durum { position:absolute; left:16px; bottom:14px; padding:8px 12px; border-radius:8px; font-weight:600; background:rgba(20,23,27,.85); border:1px solid var(--line); }
-  #bos { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--dim); text-align:center; padding:40px; pointer-events:none; font-size:15px; line-height:1.7; }
-  .kutu { border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin-bottom:7px; }
-  .tur b { color:var(--acc); } .tur .x { color:var(--bad); } .tur .duz { color:var(--warn); }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  td,th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-  th { color:var(--dim); font-weight:500; font-size:11px; }
-  td.s { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .rozet { display:inline-block; min-width:50px; text-align:center; font-size:11px; font-weight:700; border-radius:4px; padding:1px 5px; }
-  .GEÇTİ { background:rgba(63,178,127,.16); color:var(--ok); } .KALDI { background:rgba(229,96,77,.18); color:var(--bad); } .UYARI { background:rgba(224,169,63,.18); color:var(--warn); }
-  .buyuk { font-size:22px; font-weight:700; }
-  .not { color:var(--warn); font-size:12px; margin-top:6px; }
-  .dim { color:var(--dim); }
-  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
-  .dosya { display:block; padding:5px 0; border-bottom:1px solid var(--line); }
-  #resim { width:100%; background:#fff; border-radius:6px; display:block; }
-  @media (max-width:1100px) { #wrap { grid-template-columns:1fr; height:auto; } #orta { height:55vh; } }
+  html,body { margin:0; height:100%; background:var(--kagit); color:var(--murekkep); font:15px/1.4 var(--yazi); font-variant-numeric:tabular-nums; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid var(--murekkep); outline-offset:1px; }
+
+  #duzen { display:grid; grid-template-columns:316px minmax(0,1fr) 348px; grid-template-rows:auto minmax(0,1fr); height:100vh; }
+
+  /* Üst satır: istek her zaman görünür */
+  #ust { grid-column:1 / -1; display:flex; align-items:stretch; background:var(--murekkep); color:#fff; }
+  #ad { font:600 19px/1 var(--dar); letter-spacing:.01em; padding:0 18px; display:flex; align-items:center; border-right:1px solid #33373c; white-space:nowrap; }
+  #ad i { display:inline-block; width:11px; height:11px; background:var(--sari); margin-right:9px; }
+  #cumle { flex:1; min-width:0; border:0; background:transparent; color:#fff; padding:15px 16px; font-size:16px; }
+  #cumle::placeholder { color:#9aa1a9; }
+  #cumle:focus-visible { outline:0; background:#22262a; }
+  #gonder { border:0; background:var(--sari); color:var(--murekkep); font-weight:600; padding:0 24px; }
+  #gonder:disabled { background:#6b6f74; color:#c9ccd0; cursor:default; }
+
+  /* Yan paneller */
+  .panel { background:var(--panel); display:flex; flex-direction:column; min-height:0; }
+  #sol { border-right:1px solid var(--cizgi); } #sag { border-left:1px solid var(--cizgi); }
+  .sekmeler { display:flex; border-bottom:1px solid var(--cizgi); flex:none; }
+  .sekmeler button { flex:1; border:0; background:transparent; padding:11px 6px 9px; font:500 14px var(--yazi); color:var(--ikincil); border-bottom:3px solid transparent; }
+  .sekmeler button[aria-selected=true] { color:var(--murekkep); border-bottom-color:var(--sari); font-weight:600; }
+  .govde { overflow:auto; padding:14px 16px 24px; flex:1; min-height:0; }
+  h2 { font:600 15px var(--dar); margin:18px 0 7px; } h2:first-child { margin-top:0; }
+  .soluk { color:var(--ikincil); } .kucuk { font-size:13px; }
+  select { width:100%; padding:7px 8px; border:1px solid var(--cizgi); background:#fff; border-radius:2px; }
+
+  .alan { display:grid; grid-template-columns:1fr 84px 58px; align-items:center; gap:6px; padding:3px 0; border-bottom:1px solid var(--cizgi2); font-size:14px; }
+  .alan input { width:100%; text-align:right; border:1px solid transparent; background:transparent; padding:4px 6px; border-radius:2px; }
+  .alan input:hover, .alan input:focus { border-color:var(--cizgi); background:#fff; }
+  .alan.bos input { border-color:var(--sari); background:var(--sari-acik); }
+  .alan .b { color:var(--ikincil); font-size:13px; }
+  .dugme { display:block; width:100%; margin-top:12px; padding:9px 10px; border:1px solid var(--murekkep); background:#fff; font-weight:600; border-radius:2px; }
+  .dugme:hover { background:var(--murekkep); color:#fff; } .dugme:disabled { opacity:.45; cursor:default; background:#fff; color:var(--murekkep); }
+  .msj { font-size:13.5px; padding:7px 0 7px 10px; border-left:3px solid var(--cizgi); margin:8px 0; overflow-wrap:anywhere; }
+  .msj.iyi { border-color:var(--iyi); } .msj.hata { border-color:var(--kotu); color:var(--kotu); } .msj.uyari { border-color:var(--sari); }
+
+  .secenek { display:block; width:100%; text-align:left; border:1px solid var(--cizgi); background:#fff; padding:9px 10px; margin-bottom:6px; border-radius:2px; }
+  .secenek:hover { border-color:var(--murekkep); }
+  .secenek.secili { border-color:var(--murekkep); box-shadow:inset 4px 0 0 var(--sari); }
+  .secenek b { font:600 15px var(--dar); } .secenek .o { display:block; font-size:13px; color:var(--ikincil); margin-top:2px; }
+  .secenek .d { float:right; font-size:13px; }
+
+  /* Parça ağacı */
+  .dal > summary { list-style:none; display:flex; align-items:center; gap:6px; padding:6px 4px; font-weight:600; font-size:14px; border-bottom:1px solid var(--cizgi2); cursor:pointer; }
+  .dal > summary::-webkit-details-marker { display:none; }
+  .dal > summary::before { content:""; width:0; height:0; border-left:6px solid var(--murekkep); border-top:4px solid transparent; border-bottom:4px solid transparent; transition:transform .12s; }
+  .dal[open] > summary::before { transform:rotate(90deg); }
+  .dal > summary span { flex:1; } .dal > summary small { font-weight:400; color:var(--ikincil); }
+  .goz { border:1px solid var(--cizgi); background:#fff; font-size:12px; padding:1px 7px; border-radius:2px; color:var(--ikincil); }
+  .goz.kapali { background:var(--murekkep); color:#fff; border-color:var(--murekkep); }
+  .yaprak { display:flex; width:100%; text-align:left; gap:8px; border:0; background:transparent; padding:5px 4px 5px 20px; font-size:13.5px; border-bottom:1px solid var(--cizgi2); }
+  .yaprak:hover { background:var(--kagit); } .yaprak.secili { background:var(--sari-acik); box-shadow:inset 3px 0 0 var(--sari); }
+  .yaprak span { flex:1; } .yaprak small { color:var(--ikincil); white-space:nowrap; }
+
+  /* Model alanı */
+  #orta { position:relative; min-width:0; min-height:0; overflow:hidden; background:linear-gradient(#e9ecef, #f7f8f8 55%, #dfe2e5); }
+  #orta canvas { display:block; width:100%; height:100%; }
+  #bos { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:0 9%; pointer-events:none; }
+  #bos h1 { font:600 34px/1.12 var(--dar); margin:0 0 10px; max-width:15em; }
+  #bos p { margin:0 0 18px; color:var(--ikincil); max-width:38em; }
+  #bos button { pointer-events:auto; display:block; text-align:left; max-width:44em; border:0; border-left:3px solid var(--sari); background:rgba(255,255,255,.75); padding:9px 12px; margin-bottom:8px; font-size:15px; }
+  #bos button:hover { background:#fff; } #bos button small { display:block; color:var(--ikincil); font-size:13px; }
+  #arac { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); display:flex; background:#fff; border:1px solid var(--cizgi); border-radius:3px; box-shadow:0 1px 3px rgba(21,23,26,.12); }
+  #arac button { border:0; border-right:1px solid var(--cizgi2); background:transparent; padding:7px 12px; font-size:13.5px; white-space:nowrap; }
+  #arac button:last-child { border-right:0; } #arac button:hover { background:var(--kagit); } #arac button.acik { background:var(--murekkep); color:#fff; }
+  #kesitkutu { position:absolute; left:50%; bottom:58px; transform:translateX(-50%); background:#fff; border:1px solid var(--cizgi); border-radius:3px; padding:6px 10px 4px; box-shadow:0 1px 3px rgba(21,23,26,.12); width:330px; }
+  #durum { position:absolute; left:14px; top:12px; background:#fff; border:1px solid var(--cizgi); padding:6px 11px; font-size:14px; border-radius:3px; display:flex; align-items:center; gap:8px; max-width:70%; }
+  #durum i { width:9px; height:9px; border-radius:50%; background:var(--ikincil); flex:none; }
+  #durum.iyi i { background:var(--iyi); } #durum.kotu i { background:var(--kotu); } #durum.calisiyor i { background:var(--sari); animation:nabiz 1s infinite; }
+  @keyframes nabiz { 50% { opacity:.25; } }
+  #isaret { position:absolute; pointer-events:none; background:var(--murekkep); color:#fff; padding:3px 8px; font-size:13px; border-radius:2px; max-width:340px; }
+  #ayrik { position:absolute; right:14px; top:12px; background:var(--sari); border:0; padding:7px 12px; font-weight:600; border-radius:3px; }
+
+  /* Sağ panel içerikleri */
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  td, th { text-align:left; padding:5px 4px; border-bottom:1px solid var(--cizgi2); vertical-align:top; }
+  th { font-weight:600; color:var(--ikincil); font-size:12.5px; } td.s, th.s { text-align:right; white-space:nowrap; }
+  .baslik { font:600 19px/1.2 var(--dar); margin:0 0 2px; } .kod { color:var(--ikincil); font-size:13px; }
+  .satir { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0; align-items:center; }
+  .satir button { border:1px solid var(--cizgi); background:#fff; padding:5px 10px; font-size:13.5px; border-radius:2px; }
+  .satir button:hover { border-color:var(--murekkep); } .satir button.acik { background:var(--murekkep); color:#fff; border-color:var(--murekkep); }
+  .satir input[type=range] { flex:1; accent-color:var(--murekkep); }
+  .bag { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--cizgi2); background:transparent; padding:6px 4px; font-size:13.5px; }
+  .bag:hover { background:var(--kagit); } .bag small { color:var(--ikincil); }
+  .sonuc-GEÇTİ { color:var(--iyi); } .sonuc-KALDI { color:var(--kotu); font-weight:600; } .sonuc-UYARI { color:var(--uyari); }
+  #resim { width:100%; background:#fff; border:1px solid var(--cizgi); display:block; }
+  .dosya { display:block; padding:6px 4px; border-bottom:1px solid var(--cizgi2); color:var(--murekkep); font-size:14px; }
+  .dosya:hover { background:var(--kagit); }
+  @media (max-width:1180px) { #duzen { grid-template-columns:270px minmax(0,1fr) 300px; } }
+  @media (max-width:900px) { #duzen { grid-template-columns:1fr; grid-template-rows:auto 60vh auto auto; height:auto; } #ust { flex-wrap:wrap; } #cumle { flex-basis:100%; order:3; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 <script type="importmap">
 { "imports": {
@@ -63,186 +117,622 @@
 </script>
 </head>
 <body>
-<div id="wrap">
-  <aside id="sol">
-    <h1>Tasarım Motoru <small>Rulolu konveyör · ihtiyaçtan teklife</small></h1>
-    <h2>Ne lazım?</h2>
-    <textarea id="cumle" placeholder="Örnek: 6 metre boyunda, 60 cm genişlikte, 80 cm yüksekte motorlu rulolu konveyör. 50 kiloluk 40x60 koliler taşınacak, saatte 600 koli."></textarea>
-    <button id="gonder">Anla ve tasarla</button>
-    <h2>Değerler</h2>
-    <div id="form"></div>
-    <button id="yeniden" class="ikincil">Bu değerlerle tasarla</button>
-    <div class="dim" style="font-size:12px">Cümle yazmadan da kullanılır: değerleri doldurup alttaki düğmeye basın. Tasarım çıktıktan sonra cümle kutusuna değişiklik yazabilirsiniz ("yüksekliği 90 cm yap").</div>
-    <h2>Günlük</h2>
-    <div id="sohbet"></div>
+<div id="duzen">
+  <header id="ust">
+    <div id="ad"><i></i>Tasarım Motoru</div>
+    <input id="cumle" autocomplete="off" aria-label="Ne tasarlanacak" placeholder="Ne lazım? Makineyi ve ölçülerini yazın.">
+    <button id="gonder">Tasarla</button>
+  </header>
+
+  <aside id="sol" class="panel">
+    <div class="sekmeler" role="tablist"><button role="tab" data-sekme="istek" aria-selected="true">İstek</button><button role="tab" data-sekme="agac" aria-selected="false">Parçalar</button></div>
+    <div class="govde" id="s_istek">
+      <div id="paketkutu" hidden><h2>Makine türü</h2><select id="paket" aria-label="Makine türü"></select></div>
+      <h2>Ölçüler</h2>
+      <div id="form"></div>
+      <button id="yeniden" class="dugme">Bu ölçülerle tasarla</button>
+      <div id="secenekler"></div>
+      <div id="sohbet"></div>
+    </div>
+    <div class="govde" id="s_agac" hidden><div class="soluk kucuk">Tasarım kurulunca parçalar burada listelenir.</div></div>
   </aside>
-  <div id="orta">
-    <div id="bos">İhtiyacı soldaki kutuya yazın.<br>Sistem hesabı yapar, modeli kurar, kendi hatasını düzeltir<br>ve teknik resimle teklifi çıkarır.</div>
-    <div id="durum" hidden></div>
-  </div>
-  <aside id="sag"><div class="dim">Sonuçlar burada görünecek.</div></aside>
+
+  <main id="orta">
+    <div id="bos"><h1>Makineyi yazın, parçalarıyla kurulsun.</h1><p>Kurulan modelde her parçaya tıklayabilir, onu ayırıp kesit alarak içine bakabilirsiniz. Başlamak için bir örnek seçin ya da üstteki satıra kendi isteğinizi yazın.</p><div id="ornekler"></div></div>
+    <div id="durum" hidden><i></i><span></span></div>
+    <button id="ayrik" hidden>Tüm makineye dön</button>
+    <div id="arac" hidden>
+      <button data-bak="izo">İzometrik</button><button data-bak="on">Ön</button><button data-bak="ust">Üst</button><button data-bak="yan">Yan</button><button data-bak="sigdir">Sığdır</button><button id="kenar" class="acik" title="Parça kenar çizgileri">Kenarlar</button><button id="kesitac" title="Makineyi keser, içini gösterir">Kesit</button>
+    </div>
+    <div id="kesitkutu" hidden><div class="satir" id="kesityon"></div><div class="satir"><input type="range" id="kesitoran" min="2" max="98" value="50" aria-label="Kesit derinliği"><span class="soluk" id="kesityazi">%50</span></div></div>
+    <div id="isaret" hidden></div>
+  </main>
+
+  <aside id="sag" class="panel">
+    <div class="sekmeler" role="tablist"><button role="tab" data-sekme="parca" aria-selected="false">Seçili parça</button><button role="tab" data-sekme="ozet" aria-selected="true">Tasarım</button><button role="tab" data-sekme="dosya" aria-selected="false">Çizimler</button></div>
+    <div class="govde" id="s_parca" hidden><div class="soluk kucuk">Modelde ya da parça listesinde bir parçaya tıklayın.</div></div>
+    <div class="govde" id="s_ozet"><div class="soluk kucuk">Tasarımın ölçüleri, denetimleri ve parça listesi burada görünür.</div></div>
+    <div class="govde" id="s_dosya" hidden><div class="soluk kucuk">Teknik resim ve imalat dosyaları burada görünür.</div></div>
+  </aside>
 </div>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $ = id => document.getElementById(id);
-const tl = n => new Intl.NumberFormat('tr-TR').format(n) + ' TL';
-const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const BIRIM = { boy_mm:'mm', genislik_mm:'mm', yukseklik_mm:'mm', yuk_kutle_kg:'kg', yuk_boy_mm:'mm', yuk_en_mm:'mm', kapasite_adet_saat:'adet/sa', hiz_m_dk:'m/dk' };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const sayi = (n, k = 0) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits:k, maximumFractionDigits:k }).format(n);
+const kat = a => '×' + sayi(a.yedek, a.yedek % 1 ? 2 : 0).replace(/,(\d)0$/, ',$1') + (a.sinirlayan == null ? '+' : '');
 
-// ---------- 3B sahne
+// ---------- sekmeler
+function sekme(panel, ad) {
+  for (const b of $(panel).querySelectorAll('.sekmeler button')) {
+    const acik = b.dataset.sekme === ad; b.setAttribute('aria-selected', acik); $('s_' + b.dataset.sekme).hidden = !acik;
+  }
+}
+for (const b of document.querySelectorAll('.sekmeler button')) b.onclick = () => sekme(b.closest('.panel').id, b.dataset.sekme);
+
+// ---------- 3B sahne: yalnız bir şey değişince çizilir
 const orta = $('orta');
-const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, stencil:true });
+renderer.localClippingEnabled = true;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 orta.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1a1e23);
-const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1000);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
+const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 1000);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x30343a, 1.5));
-const isik = new THREE.DirectionalLight(0xffffff, 2.2); isik.position.set(3, 6, 4); scene.add(isik);
-const dolgu = new THREE.DirectionalLight(0xffffff, 0.8); dolgu.position.set(-4, 2, -3); scene.add(dolgu);
-let grup = null;
-function boyutla() { const w = orta.clientWidth, h = orta.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-addEventListener('resize', boyutla); boyutla();
-(function dongu() { requestAnimationFrame(dongu); controls.update(); renderer.render(scene, camera); })();
+controls.enableDamping = true; controls.dampingFactor = 0.12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc3c8ce, 0.9));
+const far = new THREE.DirectionalLight(0xffffff, 1.3); camera.add(far); far.position.set(0.4, 0.8, 1); scene.add(camera);
+let ciz = true; const iste = () => { ciz = true; };
+controls.addEventListener('change', iste);
+function boyutla() { const w = orta.clientWidth, h = orta.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); iste(); }
+new ResizeObserver(boyutla).observe(orta);
+let kareSay = 0;
+(function dongu() { requestAnimationFrame(dongu); controls.update(); if (ciz) { ciz = false; renderer.render(scene, camera); kareSay++; } })();
+
+// Yüzey sınıfından gerçekçi malzeme. Sınıf parçalar.json'dan gelir; yoksa parça adından tahmin edilir.
+const YUZEY = {
+  galvaniz:{ renk:0xd3d7db, m:0.45, p:0.36 }, celik:{ renk:0xc0c4c9, m:0.5, p:0.32 }, siyah:{ renk:0x3a3d41, m:0.4, p:0.5 },
+  aluminyum:{ renk:0xbcc0c4, m:0.35, p:0.6 }, paslanmaz:{ renk:0xe2e4e6, m:0.45, p:0.27 }, pirinc:{ renk:0xcfa94e, m:0.6, p:0.32 },
+  boyali:{ m:0.05, p:0.48 }, plastik:{ m:0, p:0.65 }, kaucuk:{ m:0, p:0.9 },
+};
+function yuzeyTahmin(ad) {
+  if (/CIVATA|DUBEL|SOMUN|PUL/.test(ad)) return 'galvaniz';
+  if (/^ZINCIR/.test(ad)) return 'siyah';
+  if (/^(RULO|TAHRIK)/.test(ad)) return 'galvaniz';
+  if (/^REDUKTOR/.test(ad)) return 'aluminyum';
+  if (/BURC|MIL/.test(ad)) return 'celik';
+  return 'boyali';
+}
+
+let model = null, parcaDugum = new Map(), parcaBilgi = new Map(), sahneKutu = new THREE.Box3();
+let secili = null, ayrik = null, gizliGrup = new Set(), kenarAcik = true;
+const BAKIS = { izo:[-0.62, 0.42, 0.78], on:[0, 0.0001, 1], ust:[0, 1, 0.0001], yan:[1, 0.0001, 0] };
+
+function gorunenKutu() {
+  const k = new THREE.Box3();
+  for (const [, d] of parcaDugum) if (d.visible) k.expandByObject(d);
+  return k.isEmpty() ? sahneKutu.clone() : k;
+}
+function bak(yon, kutu) {
+  kutu = kutu || gorunenKutu();
+  const m = kutu.getCenter(new THREE.Vector3()), yaricap = Math.max(kutu.getSize(new THREE.Vector3()).length() / 2, 0.02);
+  const dikey = THREE.MathUtils.degToRad(camera.fov), yatay = 2 * Math.atan(Math.tan(dikey / 2) * camera.aspect);
+  const r = yaricap / Math.sin(Math.min(dikey, yatay) / 2) * 1.04;
+  const y = yon ? new THREE.Vector3(...yon).normalize() : camera.position.clone().sub(controls.target).normalize();
+  camera.position.copy(m).addScaledVector(y, r);
+  camera.near = r / 400; camera.far = r * 60; camera.updateProjectionMatrix();
+  controls.target.copy(m); controls.update(); iste();
+}
 
 function modelYukle(url) {
   return new Promise((coz, red) => new GLTFLoader().load(url, gltf => {
-    if (grup) scene.remove(grup);
-    grup = new THREE.Group();
-    const model = gltf.scene;
-    model.traverse(o => {
-      if (!o.isMesh) return;
-      const renk = o.material.color ? o.material.color.clone() : new THREE.Color(0x9aa0a6);
-      o.material = new THREE.MeshStandardMaterial({ color:renk, metalness:0.15, roughness:0.55 });
-      o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), new THREE.LineBasicMaterial({ color:0x0d0f12, transparent:true, opacity:0.55 })));
-    });
-    grup.add(model);
-    const kutu = new THREE.Box3().setFromObject(model);
-    const merkez = kutu.getCenter(new THREE.Vector3()), boyut = kutu.getSize(new THREE.Vector3());
-    const zemin = new THREE.GridHelper(Math.max(boyut.x, boyut.z) * 2.2, 40, 0x3a424c, 0x272c33);
-    zemin.position.set(merkez.x, kutu.min.y, merkez.z); grup.add(zemin);
-    scene.add(grup);
-    const yaricap = boyut.length() / 2;
-    const dikey = THREE.MathUtils.degToRad(camera.fov), yatay = 2 * Math.atan(Math.tan(dikey / 2) * camera.aspect);
-    const r = yaricap / Math.sin(Math.min(dikey, yatay) / 2) * 1.02;
-    const yon = new THREE.Vector3(-0.62, 0.42, 0.78).normalize();
-    camera.position.copy(merkez).addScaledVector(yon, r);
-    camera.near = r / 200; camera.far = r * 50; camera.updateProjectionMatrix();
-    controls.target.copy(merkez); controls.update();
-    window.__model = { boyut: boyut.toArray(), parca: model.children.length };
+    if (model) scene.remove(model);
+    model = gltf.scene; parcaDugum = new Map(); secili = null; ayrik = null; gizliGrup = new Set(); kesit.tur = null; $('kesitkutu').hidden = true; $('kesitac').classList.remove('acik');
+    // Montajın kök düğümü de adlıdır; altında adlı düğüm olanlar parça değil, montajdır
+    const adliAlt = o => { let v = false; o.traverse(c => { if (c !== o && c.userData && c.userData.name) v = true; }); return v; };
+    model.traverse(o => { if (o.userData && o.userData.name && !adliAlt(o)) parcaDugum.set(o.userData.name, o); });
+    // CAD dışa aktarımı her yüzü ayrı ağ yazar (12 m hatta 21 bin çizim çağrısı). Parça başına tek ağa
+    // birleştirilir; aynı parçanın kopyaları tek geometriyi paylaşır.
+    model.updateMatrixWorld(true);
+    const onbellek = new Map(), ters = new THREE.Matrix4();
+    for (const [ad, d] of parcaDugum) {
+      const b = parcaBilgi.get(ad) || {}, y = YUZEY[b.yuzey] ? b.yuzey : yuzeyTahmin(ad), t = YUZEY[y];
+      const aglar = []; d.traverse(o => { if (o.isMesh) aglar.push(o); });
+      if (!aglar.length) continue;
+      const anahtar = aglar.map(o => o.geometry.uuid).join();
+      let k = onbellek.get(anahtar);
+      if (!k) {
+        ters.copy(d.matrixWorld).invert();
+        const parcalar = aglar.map(o => {
+          const g = new THREE.BufferGeometry(), kay = o.geometry.index ? o.geometry : null;
+          const kaynak = kay || o.geometry;
+          g.setAttribute('position', kaynak.getAttribute('position').clone());
+          if (kaynak.getAttribute('normal')) g.setAttribute('normal', kaynak.getAttribute('normal').clone());
+          if (kaynak.index) g.setIndex(kaynak.index.clone());
+          g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(ters, o.matrixWorld));
+          if (!g.getAttribute('normal')) g.computeVertexNormals();
+          return g.index ? g : g;
+        });
+        const hepsiDizinli = parcalar.every(g => g.index), duz = hepsiDizinli ? parcalar : parcalar.map(g => g.index ? g.toNonIndexed() : g);
+        const geo = duz.length === 1 ? duz[0] : mergeGeometries(duz, false);
+        k = { geo, kenar: new THREE.EdgesGeometry(geo, 30) }; onbellek.set(anahtar, k);
+      }
+      const ilk = aglar[0].material.color;
+      const renk = t.renk != null ? new THREE.Color(t.renk) : (ilk ? ilk.clone() : new THREE.Color(0x8d9299));
+      d.clear();
+      const ag = new THREE.Mesh(k.geo, new THREE.MeshStandardMaterial({ color:renk, metalness:t.m, roughness:t.p, envMapIntensity:1.15 }));
+      ag.userData.renk = renk.clone();
+      const cizgi = new THREE.LineSegments(k.kenar, new THREE.LineBasicMaterial({ color:0x101214, transparent:true, opacity:0.8 }));
+      cizgi.userData.kenar = true; cizgi.visible = kenarAcik; ag.add(cizgi);
+      d.add(ag);
+    }
+    scene.add(model);
+    sahneKutu = new THREE.Box3().setFromObject(model);
+    bak(BAKIS.izo, sahneKutu);
+    $('arac').hidden = false; $('ayrik').hidden = true;
+    window.__model = { boyut: sahneKutu.getSize(new THREE.Vector3()).toArray(), parca: parcaDugum.size, cagri: () => renderer.info.render.calls, ucgen: () => renderer.info.render.triangles };
     coz();
   }, undefined, red));
 }
 
-// ---------- form ve sohbet
-const alanlar = await (await fetch('/api/alanlar')).json();
-$('form').innerHTML = Object.entries(alanlar).map(([k, a]) =>
-  `<label class="alan" data-k="${k}"><span>${esc(a.ad)}${a.zorunlu ? '' : ' <span class="b">(isteğe bağlı)</span>'}</span><input inputmode="decimal" id="f_${k}"><span class="b">${BIRIM[k] || ''}</span></label>`).join('');
-let tasarimVar = false, sonCumle = '';
+// ---------- seçim, ayırma, kesit
+const KESIT = { yan:['x', 'Yandan'], on:['z', 'Önden'], ust:['y', 'Üstten'] };
+const TUR = { profil:'Profil, boydan kesilir', sac:'Sac, lazer ve büküm', satinalma:'Hazır alınır' };
+const isin = new THREE.Raycaster();
+let kesit = { tur:null, oran:50, komsu:'goster', duzlem:null, eklenen:[] };
 
-function formuOku() {
-  const d = {};
-  for (const k of Object.keys(alanlar)) { const v = $('f_' + k).value.trim().replace(',', '.'); d[k] = v === '' ? null : Number(v); }
-  return d;
+function ortukler(d) { const l = []; d.traverse(o => { if ((o.isMesh || o.isLineSegments) && !o.userData.kapak) l.push(o); }); return l; }
+function parcaAdi(o) { for (let p = o; p; p = p.parent) if (p.userData && p.userData.name && parcaDugum.has(p.userData.name)) return p.userData.name; return null; }
+function isaretlenen(ev) {
+  if (!model) return null;
+  const k = renderer.domElement.getBoundingClientRect();
+  isin.setFromCamera(new THREE.Vector2((ev.clientX - k.left) / k.width * 2 - 1, -(ev.clientY - k.top) / k.height * 2 + 1), camera);
+  for (const v of isin.intersectObject(model, true)) {
+    const o = v.object; if (!o.isMesh || o.userData.kapak) continue;
+    let gorunur = true; for (let p = o; p; p = p.parent) if (!p.visible) gorunur = false;
+    if (!gorunur) continue;
+    if (kesit.duzlem && kesit.duzlem.distanceToPoint(v.point) < -1e-6) continue;
+    const ad = parcaAdi(o); if (ad) return ad;
+  }
+  return null;
 }
-function formuDoldur(d) {
-  for (const k of Object.keys(alanlar)) {
-    $('f_' + k).value = d[k] ?? '';
-    $('f_' + k).closest('.alan').classList.toggle('bos', alanlar[k].zorunlu && d[k] == null);
+
+// Görünürlük, vurgu ve kesit tek yerden kurulur
+function uygula() {
+  for (const e of kesit.eklenen) { e.parent && e.parent.remove(e); e.material.dispose(); }
+  kesit.eklenen = []; kesit.duzlem = null;
+  const merkezAd = ayrik, komsu = new Set(merkezAd ? (parcaBilgi.get(merkezAd) || {}).komsu || [] : []);
+  for (const [ad, d] of parcaDugum)
+    d.visible = merkezAd ? (ad === merkezAd || (komsu.has(ad) && kesit.komsu !== 'gizle')) : !gizliGrup.has(grupAdi(parcaBilgi.get(ad) || {}, ad));
+  let duzlem = null, kesitMerkez = null;
+  if (kesit.tur) {
+    // Kameraya bakan yarı kesilir; sürgü kesimin o taraftan ne kadar içeri girdiğidir
+    const eksen = KESIT[kesit.tur][0], k = merkezAd ? new THREE.Box3().setFromObject(parcaDugum.get(merkezAd)) : gorunenKutu();
+    kesitMerkez = k.getCenter(new THREE.Vector3());
+    const yon = kesit.tur === 'ust' ? 1 : (camera.position[eksen] >= kesitMerkez[eksen] ? 1 : -1);
+    const boy = k.max[eksen] - k.min[eksen], yer = yon > 0 ? k.max[eksen] - boy * kesit.oran / 100 : k.min[eksen] + boy * kesit.oran / 100;
+    const n = new THREE.Vector3(); n[eksen] = -yon; duzlem = new THREE.Plane(n, yon * yer); kesit.duzlem = duzlem;
+  }
+  let sira = 1;
+  for (const [ad, d] of parcaDugum) {
+    if (!d.visible) continue;
+    const buSecili = ad === secili, bagli = komsu.has(ad);
+    const soluk = merkezAd && bagli && kesit.komsu === 'soluk';
+    const liste = ortukler(d);
+    for (const o of liste) {
+      const m = o.material;
+      m.clippingPlanes = duzlem ? [duzlem] : null;
+      if (o.isMesh) {
+        m.transparent = !!soluk; m.opacity = soluk ? 0.16 : 1; m.depthWrite = !soluk; m.side = duzlem ? THREE.DoubleSide : THREE.FrontSide;
+        const vurgu = buSecili && !merkezAd; m.emissive.setHex(vurgu ? 0x7a2c00 : 0); m.color.copy(o.userData.renk); if (vurgu) m.color.lerp(new THREE.Color(0xff6a00), 0.6);
+      } else { o.visible = kenarAcik; m.opacity = soluk ? 0.12 : 0.8; }
+      m.needsUpdate = true;
+    }
+    // Kesilen yüz parçanın rengiyle doldurulur ki katı içi boş görünmesin (şablon tamponu)
+    if (duzlem && !soluk && sira <= 420) {
+      let renk = null;
+      for (const o of liste) {
+        if (!o.isMesh) continue; renk = renk || o.userData.renk;
+        for (const [yuz, islem] of [[THREE.BackSide, THREE.IncrementWrapStencilOp], [THREE.FrontSide, THREE.DecrementWrapStencilOp]]) {
+          const s = new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ depthWrite:false, depthTest:false, colorWrite:false, stencilWrite:true, stencilFunc:THREE.AlwaysStencilFunc, side:yuz, clippingPlanes:[duzlem], stencilFail:islem, stencilZFail:islem, stencilZPass:islem }));
+          s.renderOrder = sira; s.userData.kapak = true; o.add(s); kesit.eklenen.push(s);
+        }
+      }
+      const boy = sahneKutu.getSize(new THREE.Vector3()).length() * 2;
+      const kapak = new THREE.Mesh(new THREE.PlaneGeometry(boy, boy), new THREE.MeshStandardMaterial({ color: renk.clone().lerp(new THREE.Color(0xffffff), 0.35), metalness:0, roughness:0.9, side:THREE.DoubleSide, stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilZPass:THREE.ReplaceStencilOp }));
+      duzlem.coplanarPoint(kapak.position); kapak.position.add(kesitMerkez.clone().projectOnPlane(duzlem.normal));
+      kapak.lookAt(kapak.position.clone().sub(duzlem.normal));
+      kapak.renderOrder = sira + 0.5; kapak.userData.kapak = true; kapak.onAfterRender = r => r.clearStencil();
+      scene.add(kapak); kesit.eklenen.push(kapak); sira++;
+    }
+  }
+  $('ayrik').hidden = !ayrik;
+  iste();
+}
+
+function sec(ad, kaynak) {
+  if (ad && !parcaDugum.has(ad)) return;
+  secili = ad; if (ayrik && ad && ad !== ayrik) ayrik = ad;
+  uygula(); parcaYaz(); agacIsaretle(kaynak !== 'agac');
+  if (ad) sekme('sag', 'parca');
+}
+function ayir(ad) {
+  ayrik = ad; secili = ad; kesit.tur = ayrik ? kesit.tur : null;
+  uygula(); parcaYaz(); agacIsaretle(true); yaklas(ad, 1.6);
+}
+function yaklas(ad, pay = 2.6) {
+  const d = parcaDugum.get(ad); if (!d) return;
+  const k = new THREE.Box3().setFromObject(d), m = k.getCenter(new THREE.Vector3()), r = Math.max(k.getSize(new THREE.Vector3()).length() / 2, 0.03) * pay;
+  bak(null, new THREE.Box3(m.clone().subScalar(r / 1.732), m.clone().addScalar(r / 1.732)));
+}
+function tumMakine() { ayrik = null; uygula(); parcaYaz(); bak(null, sahneKutu); }
+
+function parcaYaz() {
+  const p = $('s_parca'), b = secili && parcaBilgi.get(secili);
+  if (!b) { p.innerHTML = '<div class="soluk kucuk">Modelde ya da parça listesinde bir parçaya tıklayın.</div>'; return; }
+  const gruplar = new Map();
+  for (const ad of b.komsu || []) { const k = parcaBilgi.get(ad); if (!k) continue; const g = gruplar.get(k.tanim) || { ilk: ad, say: 0, donanim: !!k.donanim }; g.say++; gruplar.set(k.tanim, g); }
+  const sirali = [...gruplar].sort((a, c) => a[1].donanim - c[1].donanim);
+  const buAyrik = ayrik === secili;
+  p.innerHTML = `<p class="baslik">${esc(b.tanim)}</p><div class="kod">${esc(b.ad)}${b.grup ? ', ' + esc(b.grup) : ''}</div>
+    <table style="margin-top:10px"><tr><td class="soluk">Tür</td><td>${esc(TUR[b.tur] || b.tur || '')}</td></tr>
+    <tr><td class="soluk">Ağırlık</td><td>${sayi(b.kg, b.kg < 1 ? 3 : 2)} kg</td></tr>${b.boy ? `<tr><td class="soluk">Boy</td><td>${sayi(b.boy, 0)} mm</td></tr>` : ''}
+    <tr><td class="soluk">Makinedeki adedi</td><td>${b.adet}</td></tr></table>
+    <div class="satir" style="margin-top:12px"><button id="p_yaklas">Yaklaş</button><button id="p_ayir" class="${buAyrik ? 'acik' : ''}">${buAyrik ? 'Ayrıldı' : 'Ayır ve içine bak'}</button>${buAyrik ? '<button id="p_tum">Tüm makineye dön</button>' : ''}</div>
+    ${buAyrik ? `<div class="soluk kucuk">İçini görmek için model alanının altındaki Kesit düğmesini kullanın.</div>
+    <h2>Bağlı parçaların görünümü</h2>
+    <div class="satir">${[['goster', 'Göster'], ['soluk', 'Soluk'], ['gizle', 'Gizle']].map(([k, a]) => `<button data-g="${k}" class="${kesit.komsu === k ? 'acik' : ''}">${a}</button>`).join('')}</div>` : ''}
+    <h2>Bağlı olduğu parçalar</h2>
+    ${sirali.map(([tanim, g]) => `<button class="bag" data-ad="${esc(g.ilk)}">${esc(tanim)}${g.say > 1 ? ` <small>${g.say} adet</small>` : ''}</button>`).join('') || '<div class="soluk kucuk">Bağlı parça yok.</div>'}`;
+  $('p_ayir').onclick = () => buAyrik ? null : ayir(secili);
+  $('p_yaklas').onclick = () => yaklas(secili);
+  if ($('p_tum')) $('p_tum').onclick = tumMakine;
+  for (const e of p.querySelectorAll('[data-g]')) e.onclick = () => { kesit.komsu = e.dataset.g; uygula(); parcaYaz(); };
+  for (const e of p.querySelectorAll('[data-ad]')) e.onclick = () => sec(e.dataset.ad);
+}
+
+// Tıklama seçer, çift tıklama ayırır; sürükleme döndürür
+let basili = null, sonIsaret = 0;
+const tuval = renderer.domElement;
+tuval.addEventListener('pointerdown', ev => { basili = [ev.clientX, ev.clientY]; $('isaret').hidden = true; });
+tuval.addEventListener('pointerup', ev => {
+  if (!basili || Math.hypot(ev.clientX - basili[0], ev.clientY - basili[1]) > 5) { basili = null; return; }
+  basili = null; sec(isaretlenen(ev));
+});
+tuval.addEventListener('dblclick', ev => { const ad = isaretlenen(ev); if (ad) ayir(ad); });
+tuval.addEventListener('pointermove', ev => {
+  if (ev.buttons || Date.now() - sonIsaret < 60) return; sonIsaret = Date.now();
+  const ad = isaretlenen(ev), e = $('isaret'); tuval.style.cursor = ad ? 'pointer' : '';
+  if (!ad || !parcaBilgi.get(ad)) { e.hidden = true; return; }
+  const k = orta.getBoundingClientRect(); e.textContent = parcaBilgi.get(ad).tanim; e.hidden = false;
+  e.style.left = Math.min(ev.clientX - k.left + 14, k.width - 350) + 'px'; e.style.top = (ev.clientY - k.top + 18) + 'px';
+});
+tuval.addEventListener('pointerleave', () => { $('isaret').hidden = true; });
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.activeElement.tagName !== 'INPUT') { if (ayrik) tumMakine(); else sec(null); } });
+$('ayrik').onclick = tumMakine;
+for (const b of $('arac').querySelectorAll('[data-bak]')) b.onclick = () => bak(b.dataset.bak === 'sigdir' ? null : BAKIS[b.dataset.bak]);
+$('kenar').onclick = e => { kenarAcik = e.target.classList.toggle('acik'); uygula(); };
+function kesitYaz() {
+  $('kesityon').innerHTML = `<button data-k="" class="${kesit.tur ? '' : 'acik'}">Kesit yok</button>` + Object.entries(KESIT).map(([k, v]) => `<button data-k="${k}" class="${kesit.tur === k ? 'acik' : ''}">${v[1]}</button>`).join('');
+  for (const e of $('kesityon').querySelectorAll('button')) e.onclick = () => { kesit.tur = e.dataset.k || null; uygula(); kesitYaz(); };
+  $('kesitoran').value = kesit.oran; $('kesityazi').textContent = '%' + kesit.oran; $('kesitoran').disabled = !kesit.tur;
+  $('kesitac').classList.toggle('acik', !!kesit.tur || !$('kesitkutu').hidden);
+}
+$('kesitac').onclick = () => { $('kesitkutu').hidden = !$('kesitkutu').hidden; if (!$('kesitkutu').hidden && !kesit.tur) kesit.tur = 'on'; uygula(); kesitYaz(); };
+$('kesitoran').oninput = e => { kesit.oran = Number(e.target.value); $('kesityazi').textContent = '%' + kesit.oran; uygula(); };
+window.__incele = { sec, ayir, yaklas, kapat: tumMakine, kare: () => kareSay,
+  durum: () => ({ secili, ayrik, kesit: kesit.tur, gorunen: [...parcaDugum].filter(([, d]) => d.visible).length, kapak: kesit.eklenen.length }),
+  ayarla: (tur, oran, kip) => { kesit.tur = tur; if (oran != null) kesit.oran = oran; if (kip) kesit.komsu = kip; $('kesitkutu').hidden = !tur; uygula(); parcaYaz(); kesitYaz(); } };
+
+// ---------- parça ağacı
+const GRUP_TAHMIN = [[/^(YAN_PROFIL|TORK_KOLU_BAGLANTI)/, 'Şase'], [/^(RULO|TAHRIK_RULO)/, 'Rulolar'], [/^ZINCIR/, 'Zincir aktarma'], [/^(REDUKTOR|MOTOR|TORK|YATAK|TAHRIK|MESAFE)/, 'Tahrik grubu'], [/^MUHAFAZA/, 'Muhafaza'], [/(AYAK|TRAVERS|ALT_BAG|TABAN|BASLIK|DUBEL|BOYUNA|ENINE)/, 'Ayak takımı']];
+function grupAdi(b, ad) { if (b && b.grup) return b.grup; for (const [d, g] of GRUP_TAHMIN) if (d.test(ad)) return g; return 'Diğer'; }
+function agacYaz() {
+  const gruplar = new Map();
+  for (const [ad, b] of parcaBilgi) {
+    if (!parcaDugum.has(ad)) continue;
+    const g = grupAdi(b, ad); if (!gruplar.has(g)) gruplar.set(g, new Map());
+    const t = gruplar.get(g), k = t.get(b.tanim) || { adlar: [], kg: b.kg }; k.adlar.push(ad); t.set(b.tanim, k);
+  }
+  let html = `<div class="soluk kucuk" style="margin-bottom:8px">${parcaDugum.size} parça. Satıra tıklayınca parça modelde seçilir; aynı satıra yeniden tıklayınca sıradaki kopyaya geçer.</div>`;
+  for (const [g, t] of gruplar) {
+    const adet = [...t.values()].reduce((s, k) => s + k.adlar.length, 0);
+    html += `<details class="dal" open><summary><span>${esc(g)} <small>${adet} parça</small></span><button class="goz" data-grup="${esc(g)}" title="Bu grubu modelde gizler ya da gösterir">Gizle</button></summary>` +
+      [...t].map(([tanim, k]) => `<button class="yaprak" data-adlar="${esc(k.adlar.join('|'))}"><span>${esc(tanim)}</span><small>${k.adlar.length > 1 ? k.adlar.length + ' adet' : ''}</small></button>`).join('') + `</details>`;
+  }
+  $('s_agac').innerHTML = html;
+  for (const e of $('s_agac').querySelectorAll('.yaprak')) e.onclick = () => {
+    const adlar = e.dataset.adlar.split('|'), i = adlar.indexOf(secili); sec(adlar[(i + 1) % adlar.length], 'agac');
+  };
+  for (const e of $('s_agac').querySelectorAll('.goz')) e.onclick = ev => {
+    ev.preventDefault(); const g = e.dataset.grup;
+    if (gizliGrup.has(g)) gizliGrup.delete(g); else gizliGrup.add(g);
+    e.classList.toggle('kapali', gizliGrup.has(g)); e.textContent = gizliGrup.has(g) ? 'Göster' : 'Gizle'; uygula();
+  };
+}
+function agacIsaretle(kaydir) {
+  for (const e of $('s_agac').querySelectorAll('.yaprak')) {
+    const var_ = !!secili && e.dataset.adlar.split('|').includes(secili); e.classList.toggle('secili', var_);
+    if (var_ && kaydir) e.scrollIntoView({ block:'nearest' });
   }
 }
-function msj(sinif, html) { const e = document.createElement('div'); e.className = 'msj ' + sinif; e.innerHTML = html; $('sohbet').append(e); e.scrollIntoView({ block:'nearest' }); return e; }
+
+// ---------- makine türleri ve form
+let paketler;
+try { const y = await fetch('/api/paketler'); if (!y.ok) throw 0; paketler = await y.json(); }
+catch (e) {     // eski sunucu: yalnız rulolu konveyör
+  const a = await (await fetch('/api/alanlar')).json();
+  const B = { boy_mm:'mm', genislik_mm:'mm', yukseklik_mm:'mm', yuk_kutle_kg:'kg', yuk_boy_mm:'mm', yuk_en_mm:'mm', kapasite_adet_saat:'adet/saat', hiz_m_dk:'m/dk' };
+  for (const k in a) a[k].birim = B[k] || '';
+  paketler = [{ kod:'rulolu_konveyor', ad:'Rulolu konveyör', ornek:'25 kiloluk kolileri taşıyacak 6 metre boyunda, 50 cm genişliğinde, yerden 80 cm yüksekte rulolu konveyör. Koliler 40x60 cm, saatte 600 koli geçecek.', alanlar:a }];
+}
+let paket = paketler[0], tasarimVar = false, sonCumle = '';
+$('paket').innerHTML = paketler.map(p => `<option value="${esc(p.kod)}">${esc(p.ad)}</option>`).join('');
+$('paketkutu').hidden = paketler.length < 2;
+$('ornekler').innerHTML = paketler.filter(p => p.ornek).map(p => `<button data-ornek="${esc(p.ornek)}"><small>${esc(p.ad)}</small>${esc(p.ornek)}</button>`).join('');
+for (const b of $('ornekler').querySelectorAll('button')) b.onclick = () => { $('cumle').value = b.dataset.ornek; $('cumle').focus(); };
+
+function formYaz(degerler) {
+  $('form').innerHTML = Object.entries(paket.alanlar).map(([k, a]) =>
+    `<label class="alan" data-k="${k}"><span>${esc(a.ad)}${a.zorunlu ? '' : ' <span class="b">isteğe bağlı</span>'}</span><input inputmode="decimal" id="f_${k}"><span class="b">${esc(a.birim || '')}</span></label>`).join('');
+  formuDoldur(degerler || {});
+}
+function formuOku() { const d = {}; for (const k of Object.keys(paket.alanlar)) { const v = $('f_' + k).value.trim().replace(',', '.'); d[k] = v === '' ? null : Number(v); } return d; }
+function formuDoldur(d, eksikGoster) {
+  for (const [k, a] of Object.entries(paket.alanlar)) {
+    const e = $('f_' + k); e.value = d[k] ?? ''; e.placeholder = a.varsayilan != null ? String(a.varsayilan) : '';
+    e.closest('.alan').classList.toggle('bos', !!eksikGoster && !!a.zorunlu && d[k] == null);
+  }
+}
+function paketSec(kod) { const p = paketler.find(x => x.kod === kod); if (!p || p === paket) return; paket = p; $('paket').value = kod; tasarimVar = false; formYaz(); }
+$('paket').onchange = e => paketSec(e.target.value);
+formYaz();
+
+function msj(sinif, html) { const e = document.createElement('div'); e.className = 'msj ' + sinif; e.innerHTML = html; $('sohbet').prepend(e); return e; }
 let sayac = null;
-function durum(metin, renk) {
+function durum(metin, hal) {
   clearInterval(sayac); const d = $('durum');
   if (!metin) { d.hidden = true; return; }
-  d.hidden = false; d.style.color = renk || 'var(--ink)';
-  if (renk) { d.textContent = metin; return; }
-  const t0 = Date.now(); const yaz = () => d.textContent = `${metin} ${Math.round((Date.now() - t0) / 1000)} sn`; yaz(); sayac = setInterval(yaz, 1000);
+  d.hidden = false; d.className = hal || 'calisiyor'; const s = d.querySelector('span');
+  if (hal) { s.textContent = metin; return; }
+  const t0 = Date.now(); const yaz = () => s.textContent = `${metin} ${Math.round((Date.now() - t0) / 1000)} sn`; yaz(); sayac = setInterval(yaz, 1000);
 }
 function kilit(k) { $('gonder').disabled = k; $('yeniden').disabled = k; }
 async function post(yol, veri) {
   const y = await fetch(yol, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(veri) });
-  const j = await y.json();
-  if (j.sunucu_hatasi) throw new Error(j.sunucu_hatasi);
-  return j;
+  const j = await y.json(); if (j.sunucu_hatasi) throw new Error(j.sunucu_hatasi); return j;
 }
 
 async function cumleGonder() {
   const cumle = $('cumle').value.trim(); if (!cumle) return;
-  kilit(true); msj('ben', esc(cumle)); sonCumle = tasarimVar ? sonCumle + ' | ' + cumle : cumle;
+  kilit(true); sekme('sol', 'istek'); $('sohbet').innerHTML = '';
+  sonCumle = tasarimVar ? sonCumle + ' | ' + cumle : cumle;
   try {
-    durum(tasarimVar ? 'Değişiklik anlaşılıyor…' : 'Cümle anlaşılıyor…');
-    const a = await post('/api/anla', { cumle, mevcut: tasarimVar ? formuOku() : null });
-    formuDoldur(a.degerler);
-    msj('sis', `Dil modeli ${a.sure} sn'de çözdü. Değerler aşağıdaki forma yazıldı.`);
-    if (a.hata.length) { msj('hata', 'Makul olmayan değer:<br>' + a.hata.map(esc).join('<br>')); durum(''); return; }
-    if (a.eksik.length) { msj('uyari', 'Eksik bilgi var, tahmin etmedim. Lütfen yazın ya da formu doldurun:<br>• ' + a.eksik.map(esc).join('<br>• ')); durum(''); return; }
+    durum('İstek okunuyor');
+    const a = await post('/api/anla', { cumle, mevcut: tasarimVar ? formuOku() : null, paket: tasarimVar ? paket.kod : undefined });
+    if (a.paket === null) {
+      if (plan && plan.degisiklik) { plan.cevaplar.push({ soru: 'Değişiklik isteği', cevap: cumle }); plan.degisiklik = false; await planSor(); return; }
+      await serbestTasarla(cumle); return;
+    }
+    if (a.paket) paketSec(a.paket);
+    formuDoldur(a.degerler, true);
+    for (const n of a.notlar || []) msj('uyari', esc(n));
+    if (a.hata && a.hata.length) { msj('hata', 'Makul olmayan değer: ' + a.hata.map(esc).join('; ')); durum(''); return; }
+    if (a.eksik && a.eksik.length) { msj('uyari', 'Şu bilgiler eksik, sarı kutuları doldurun ya da cümleye ekleyin: ' + a.eksik.map(esc).join(', ')); durum(''); return; }
     $('cumle').value = '';
     await tasarla();
-  } catch (e) { msj('hata', 'Hata: ' + esc(e.message)); durum(''); }
+  } catch (e) { msj('hata', esc(e.message)); durum(''); }
   finally { kilit(false); }
 }
 
+// ---------- hazır türü olmayan istek: yapay zekâ tarif yazar, sistem kurar ve denetler
+// Önce sor, sonra kur: yapay zekâ eksik ve mantıksız kararları şıklı sorular olarak sorar; kullanıcı şık seçer
+// ya da kendi cevabını yazar. Hazır olunca yalnız onaylanan kararlarla kurulur.
+let plan = null;          // { cumle, cevaplar: [{soru, cevap}], son: yanıt }
+async function serbestTasarla(cumle) {
+  plan = { cumle, cevaplar: [], son: null };
+  $('secenekler').innerHTML = '';
+  await planSor();
+}
+async function planSor() {
+  kilit(true);
+  try {
+    durum('Yapay zekâ isteği inceliyor');
+    plan.tur = (plan.tur || 0) + 1;
+    $('secenekler').innerHTML = '<div class="soluk kucuk" style="margin:12px 0">Cevaplarınız değerlendiriliyor…</div>';
+    const y = await post('/api/plan', { cumle: plan.cumle, cevaplar: plan.cevaplar, tur: plan.tur });
+    plan.son = y; durum('');
+    planYaz();
+  } catch (e) { msj('hata', esc(e.message)); durum(''); }
+  finally { kilit(false); }
+}
+function planYaz() {
+  const y = plan.son, k = $('secenekler');
+  let h = `<h2>Tasarımdan önce birkaç soru</h2><div class="soluk kucuk" style="margin-bottom:8px">${esc(y.anlasilan || '')}</div>`;
+  if (y.sorunlar && y.sorunlar.length) h += `<div class="msj uyari">${y.sorunlar.map(esc).join('<br>')}</div>`;
+  if (y.kararlar && y.kararlar.length) h += `<details class="kucuk" ${y.hazir ? 'open' : ''}><summary class="soluk" style="cursor:pointer;padding:4px 0">Kesinleşen kararlar (${y.kararlar.length})</summary><ul style="margin:4px 0 8px;padding-left:18px">${y.kararlar.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
+  if (!y.hazir) {
+    for (const [qi, q] of y.sorular.entries()) {
+      h += `<div class="soru" data-qi="${qi}" style="margin:12px 0"><b>${esc(q.soru)}</b>${q.neden ? `<div class="soluk kucuk">${esc(q.neden)}</div>` : ''}`;
+      for (const [si, c] of q.secenekler.entries())
+        h += `<label class="secenek" style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="${q.coklu ? 'checkbox' : 'radio'}" name="q${qi}" value="${si}" ${c.oneri ? 'checked' : ''} style="margin-top:4px"><span><b style="font-size:14px">${esc(c.etiket)}${c.oneri ? ' <span class="soluk kucuk">(önerilen)</span>' : ''}</b><span class="o">${esc(c.aciklama || '')}</span></span></label>`;
+      h += `<label class="secenek" style="display:flex;gap:8px;align-items:center"><input type="${q.coklu ? 'checkbox' : 'radio'}" name="q${qi}" value="diger"><input class="diger" placeholder="Diğer: kendi cevabınızı yazın" style="flex:1;border:1px solid var(--cizgi);padding:5px 7px;border-radius:2px"></label></div>`;
+    }
+    h += `<button class="dugme" id="cevapla">Cevapla</button>`;
+  } else {
+    h += `<div class="msj iyi">Gerekli bilgiler tamam. Tasarım yalnız bu kararlarla kurulacak.</div><button class="dugme" id="kur_onay">Bu kararlarla tasarla</button>`;
+  }
+  h += `<button class="dugme" id="kur_simdi" style="font-weight:400">${y.hazir ? 'Bir şeyi değiştirmek istiyorum' : 'Sorulara geçmeden şimdi tasarla (önerilenler kabul)'}</button>`;
+  k.innerHTML = h;
+  for (const inp of k.querySelectorAll('input.diger')) inp.oninput = () => { const r = inp.parentElement.querySelector('input[value=diger]'); r.checked = inp.value.trim() !== ''; };
+  if ($('cevapla')) $('cevapla').onclick = () => {
+    if (y.hesap) {                                   // hesap seçenekleri: seçilen şıkkın kararı eklenir, yeniden kurulur
+      const ek = [];
+      for (const [qi, q] of y.sorular.entries()) {
+        const kutu = $('secenekler').querySelector(`.soru[data-qi="${qi}"]`), sec = kutu.querySelector(`input[name=q${qi}]:checked`);
+        if (!sec) { msj('uyari', 'Lütfen her soruda bir seçenek seçin: ' + esc(q.soru)); return; }
+        ek.push(sec.value === 'diger' ? `${q.soru} → ${kutu.querySelector('input.diger').value.trim()}` : (q.secenekler[Number(sec.value)].karar || q.secenekler[Number(sec.value)].etiket));
+      }
+      planKur((plan.onceki_kararlar || []).concat(ek)); return;
+    }
+    if (cevaplariTopla()) planSor();
+  };
+  if ($('kur_onay')) $('kur_onay').onclick = () => planKur(y.kararlar);
+  $('kur_simdi').onclick = () => {
+    if (y.hazir) { $('cumle').value = ''; $('cumle').placeholder = 'Ne değişsin? Örnek: merdiven sol tarafta olsun.'; $('cumle').focus(); plan.degisiklik = true; return; }
+    cevaplariTopla(true); planKur(plan.cevaplar.map(c => `${c.soru}: ${c.cevap}`).concat(y.kararlar || []));
+  };
+}
+function cevaplariTopla(sessiz) {
+  const y = plan.son;
+  for (const [qi, q] of y.sorular.entries()) {
+    const kutu = $('secenekler').querySelector(`.soru[data-qi="${qi}"]`);
+    const secili = [...kutu.querySelectorAll(`input[name=q${qi}]:checked`)];
+    const cevap = secili.map(e => e.value === 'diger' ? kutu.querySelector('input.diger').value.trim() : q.secenekler[Number(e.value)].etiket).filter(Boolean);
+    if (!cevap.length) {
+      const oneri = q.secenekler.find(c => c.oneri);
+      if (sessiz && oneri) { plan.cevaplar.push({ soru: q.soru, cevap: oneri.etiket }); continue; }
+      if (!sessiz) { msj('uyari', 'Lütfen her soruya bir şık seçin ya da cevabınızı yazın: ' + esc(q.soru)); return false; }
+      continue;
+    }
+    plan.cevaplar.push({ soru: q.soru, cevap: cevap.join(', ') });
+  }
+  return true;
+}
+async function planKur(kararlar) {
+  kilit(true);
+  try {
+    durum('Yapay zekâ modelliyor, birkaç dakika sürebilir');
+    const y = await post('/api/serbest', { cumle: plan.cumle, kararlar });
+    for (const t of y.turlar || []) if (!t.basarili) msj('uyari', `Deneme ${t.tur} denetimden kaldı (${sayi(t.model_sure, 0)} sn): ${esc(t.sorun.slice(0, 300))}`);
+    if (!y.tamam && y.karar_gereken && y.karar_gereken.length) {
+      // Hesap tutmadı: seçenekleri soru olarak sor, cevaplar yeni kesin karar olur ve yeniden kurulur
+      durum('');
+      plan.onceki_kararlar = kararlar;
+      plan.son = { anlasilan: 'Tasarımda bazı hesaplar tutmadı. Nasıl çözülsün?', sorunlar: [], kararlar: kararlar, hazir: false, hesap: true,
+                   sorular: y.karar_gereken.map((q, i) => ({ id: 'h' + i, soru: q.soru, neden: '', coklu: false,
+                     secenekler: q.secenekler.map(c => ({ etiket: c.etiket, aciklama: c.aciklama, oneri: c.oneri, karar: c.karar })) })) };
+      planYaz(); return;
+    }
+    if (!y.tamam) { msj('hata', esc((y.hata || []).join(' '))); durum('Model kurulamadı', 'kotu'); return; }
+    $('cumle').value = ''; oturum = null;
+    await goster(y.rapor, '/' + y.klasor);
+    msj('iyi', `Model kuruldu, toplam ${sayi(y.sure, 0)} sn.`);
+    if (y.uyarilar && y.uyarilar.length) msj('uyari', 'Kontrol edin, yapay zekânın görsel denetimi şunları not etti:<br>' + y.uyarilar.map(u => '• ' + esc(u)).join('<br>'));
+  } catch (e) { msj('hata', esc(e.message)); durum(''); }
+  finally { kilit(false); }
+}
+
+// ---------- tarama, seçenekler, kurma
+let oturum = null;            // { ad, degerler, tarama, kurulan: Map(aday no -> yanıt), secili }
 async function tasarla() {
   kilit(true);
   try {
-    durum('Hesap yapılıyor, model kuruluyor ve denetleniyor…');
-    const s = await post('/api/tasarla', { degerler: formuOku(), cumle: sonCumle });
+    const degerler = formuOku();
+    durum('Seçenekler hesaplanıyor');
+    const s = await post('/api/tara', { paket: paket.kod, degerler, cumle: sonCumle });
     if (!s.tamam) {
-      if (s.hata.length) msj('hata', 'Makul olmayan değer:<br>' + s.hata.map(esc).join('<br>'));
-      if (s.eksik.length) msj('uyari', 'Eksik bilgi:<br>• ' + s.eksik.map(esc).join('<br>• '));
+      if (s.hata && s.hata.length) msj('hata', 'Makul olmayan değer: ' + s.hata.map(esc).join('; '));
+      if (s.eksik && s.eksik.length) { msj('uyari', 'Eksik bilgi: ' + s.eksik.map(esc).join(', ')); formuDoldur(degerler, true); }
       durum(''); return;
     }
-    const r = s.rapor;
-    $('bos').hidden = true;
-    await modelYukle(s.klasor + 'model.glb?' + Date.now());
-    sonucYaz(r, s.klasor);
-    tasarimVar = true;
-    $('gonder').textContent = 'Değişikliği uygula';
-    $('cumle').placeholder = 'Değişiklik yazın. Örnek: yüksekliği 90 cm yap, kapasite saatte 900 olsun.';
-    const gecen = r.denetimler.filter(d => d.sonuc === 'GEÇTİ').length;
-    msj(r.basarili ? 'iyi' : 'hata', `${r.basarili ? '✓' : '✗'} ${r.turlar.length} turda bitti: ${gecen}/${r.denetimler.length} denetim geçti. ${r.parca_sayisi} parça, ${r.toplam_kg} kg. (tasarım ${r.sure.tasarim} sn, çıktılar ${r.sure.cikti} sn)`);
-    durum(r.basarili ? `✓ ${r.denetimler.length} denetimin tamamı geçti` : '✗ Denetimden kaldı', r.basarili ? 'var(--ok)' : 'var(--bad)');
-  } catch (e) { msj('hata', 'Hata: ' + esc(e.message)); durum(''); }
+    const t = s.tarama;
+    oturum = { ad: s.ad, degerler, tarama: t, kurulan: new Map(), secili: null };
+    if (t && !t.gecerli) {
+      msj('hata', `${sayi(t.denenen)} birleşim denendi, hiçbiri bütün denetimleri geçmedi. Hedefe en yakın tasarımın kaldığı denetimler: ` + t.en_yakin.map(esc).join('; '));
+      $('secenekler').innerHTML = ''; durum('Bu ölçülerle kurulabilen tasarım yok', 'kotu'); return;
+    }
+    seceneklerYaz();
+    await kur(t ? t.secenekler[0].no : null);
+  } catch (e) { msj('hata', esc(e.message)); durum(''); }
   finally { kilit(false); }
 }
 
-function sonucYaz(r, kok) {
-  const h = r.hesap, m = r.maliyet;
-  let html = `<h2 style="margin-top:0">Kendini düzeltme döngüsü</h2>`;
-  for (const t of r.turlar) {
-    html += `<div class="kutu tur"><b>Tur ${t.tur}</b> <span class="dim">· ${t.asama === 'hesap' ? 'hesap denetimi' : `${t.parca} parça · ${t.hacim_testi} çakışma testi`} · ${t.sure_sn} sn</span><br><span class="dim">${esc(t.secim)}</span>`;
-    for (const k of t.kalan) html += `<div class="x">✗ ${esc(k)}</div>`;
-    if (t.duzeltme) html += `<div class="duz">→ ${esc(t.duzeltme)}</div>`;
-    if (!t.kalan.length) html += `<div style="color:var(--ok)">✓ Tüm denetimler geçti</div>`;
-    html += `</div>`;
-  }
-  html += `<h2>Mühendislik sonucu</h2><table>` + r.ozellikler.map(([a, d]) => `<tr><td class="dim">${esc(a)}</td><td>${esc(d)}</td></tr>`).join('') +
-    `<tr><td class="dim">Dış ölçü</td><td>${r.zarf_mm.boy} × ${r.zarf_mm.en} × ${r.zarf_mm.yukseklik} mm</td></tr><tr><td class="dim">Ağırlık</td><td>${r.toplam_kg} kg, ${r.parca_sayisi} parça</td></tr></table>`;
-  html += `<h2>Teknik resim</h2><a href="${kok}teknik_resim.pdf" target="_blank"><img id="resim" src="${kok}teknik_resim.svg?${Date.now()}" alt="Teknik resim"></a>`;
-  html += `<h2>Teklif özeti</h2><div class="kutu"><div class="buyuk">${tl(m.teklif_tl)} <span class="dim" style="font-size:12px;font-weight:400">+ KDV</span></div><table>
-    <tr><td>Çelik malzeme (${m.celik_kg} kg)</td><td class="s">${tl(m.malzeme_tl)}</td></tr><tr><td>Satın alma</td><td class="s">${tl(m.satinalma_tl)}</td></tr>
-    <tr><td>İşçilik (${m.iscilik_saat} saat)</td><td class="s">${tl(m.iscilik_tl)}</td></tr><tr><td>Boya</td><td class="s">${tl(m.boya_tl)}</td></tr>
-    <tr><td>Genel gider + kâr</td><td class="s">${tl(m.genel_gider_tl + m.kar_tl)}</td></tr></table>
-    <div class="not">Fiyatlar örnek değerdir, gerçek değil. fiyatlar.json kendi alış fiyatlarınızla doldurulmalı.</div></div>`;
-  html += `<h2>Dosyalar</h2><div class="kutu">` + r.dosyalar.map(d => `<a class="dosya" href="${kok}${d.dosya}" target="_blank">${esc(d.ad)}</a>`).join('') + `</div>`;
-  html += `<h2>Denetimler (${r.denetimler.length})</h2><table>`;
-  for (const d of r.denetimler) html += `<tr><td><span class="rozet ${d.sonuc}">${d.sonuc}</span></td><td>${esc(d.ad)}<div class="dim">${esc(d.aciklama)}</div></td><td class="s">${esc(d.deger)}<div class="dim">${esc(d.sinir)}</div></td></tr>`;
-  html += `</table><h2>Malzeme listesi</h2><table><tr><th>#</th><th>Tanım</th><th>Boy</th><th>Adet</th><th>kg</th></tr>`;
-  for (const e of r.malzeme_listesi) html += `<tr><td>${e.no}</td><td>${esc(e.tanim)}</td><td class="s">${e.boy_mm}</td><td class="s">${e.adet}</td><td class="s">${e.toplam_kg}</td></tr>`;
-  html += `</table><h2>Varsayımlar</h2><div class="dim" style="font-size:13px">` + r.varsayimlar.map(v => '• ' + esc(v)).join('<br>') + `</div>`;
-  $('sag').innerHTML = html; $('sag').scrollTop = 0;
+async function kur(no) {
+  if (!oturum || oturum.mesgul) return;
+  oturum.mesgul = true; kilit(true);
+  const t = oturum.tarama, kart = t && t.secenekler.find(k => k.no === no);
+  try {
+    let y = oturum.kurulan.get(no);
+    oturum.secili = no; seceneklerYaz();
+    if (!y) {
+      durum(`${kart ? kart.ad + ' seçeneği' : 'Model'} kuruluyor ve denetleniyor`);
+      y = await post('/api/tasarla', { paket: paket.kod, degerler: oturum.degerler, cumle: sonCumle, ad: oturum.ad, aday: no ?? undefined });
+      if (!y.tamam) { msj('hata', 'Kurulamadı: ' + esc((y.hata || []).concat(y.kapanmiyor || []).join('; '))); durum(''); return; }
+      if (y.tarama) { oturum.tarama = y.tarama; no = y.rapor.aday_no; oturum.secili = no; }
+      oturum.kurulan.set(no, y);
+    }
+    await goster(y.rapor, y.klasor);
+    seceneklerYaz(); tasarimVar = true;
+    $('cumle').placeholder = 'Değişiklik yazın. Örnek: yüksekliği 90 cm yap.';
+    $('gonder').textContent = 'Uygula';
+  } catch (e) { msj('hata', esc(e.message)); durum(''); }
+  finally { oturum.mesgul = false; kilit(false); }
+}
+
+// Kurulmuş bir tasarımı ekrana getirir (yeni kurulan ya da klasörden açılan)
+async function goster(r, klasor) {
+  try { parcaBilgi = new Map((await (await fetch(klasor + 'parcalar.json?' + Date.now())).json()).map(p => [p.ad, p])); } catch (e) { parcaBilgi = new Map(); }
+  $('bos').hidden = true;
+  await modelYukle(klasor + 'model.glb?' + Date.now());
+  agacYaz(); parcaYaz(); ozetYaz(r); dosyaYaz(r, klasor); sekme('sag', 'ozet');
+  const kalan = r.denetimler.filter(d => d.sonuc === 'KALDI').length;
+  durum(kalan ? `${kalan} denetimden kaldı` : `${r.denetimler.length} denetimin tamamı geçti, ${r.parca_sayisi} parça, ${sayi(r.toplam_kg, 1)} kg`, kalan ? 'kotu' : 'iyi');
+  if (!kalan) msj('iyi', `Tasarım kuruldu ve ${r.denetimler.length} denetimden geçti.` + (r.sure ? ` Model ${sayi(r.sure.tasarim, 0)} sn, çizimler ${sayi(r.sure.cikti, 0)} sn sürdü.` : ''));
+  delete r.sure;
+}
+
+function seceneklerYaz() {
+  const t = oturum && oturum.tarama;
+  if (!t) { $('secenekler').innerHTML = ''; return; }
+  let html = `<h2>Seçenekler</h2><div class="soluk kucuk" style="margin-bottom:8px">${sayi(t.denenen)} birleşim hesaplandı, ${sayi(t.gecerli)} tanesi bütün denetimleri geçti. Yük yedeği, yük kaç katına çıksa da makinenin dayandığını gösterir.</div>`;
+  for (const k of t.secenekler)
+    html += `<button class="secenek${oturum.secili === k.no ? ' secili' : ''}" data-no="${k.no}"><span class="d">${sayi(k.kg, 0)} kg, yedek ${kat(k)}</span><b>${esc(k.ad)}</b><span class="o">${esc(k.ozet)}</span></button>`;
+  const diger = t.adaylar.filter(a => a.pareto && !t.secenekler.some(k => k.no === a.no));
+  if (diger.length) html += `<details class="kucuk"><summary class="soluk" style="cursor:pointer;padding:4px 0">Öne çıkan diğer ${diger.length} tasarım</summary>` +
+    diger.map(a => `<button class="secenek${oturum.secili === a.no ? ' secili' : ''}" data-no="${a.no}"><span class="d">${sayi(a.kg, 0)} kg, yedek ${kat(a)}</span><span class="o">${esc(a.ozet)}</span></button>`).join('') + `</details>`;
+  $('secenekler').innerHTML = html;
+  for (const e of $('secenekler').querySelectorAll('[data-no]')) e.onclick = () => kur(Number(e.dataset.no));
+}
+
+function ozetYaz(r) {
+  const satirlar = r.ozet || r.ozellikler || [];
+  let html = `<p class="baslik">${esc(r.paket_adi || paket.ad)}</p><div class="kod">${esc(r.secenek ? r.secenek.ad + ' seçeneği' : '')}${r.yedek ? `, yük yedeği ×${sayi(r.yedek, 2)}` : ''}</div>
+    <table style="margin-top:10px">` + satirlar.map(([a, d]) => `<tr><td class="soluk">${esc(a)}</td><td>${esc(d)}</td></tr>`).join('') +
+    `<tr><td class="soluk">Dış ölçü</td><td>${r.zarf_mm.boy} × ${r.zarf_mm.en} × ${r.zarf_mm.yukseklik} mm</td></tr><tr><td class="soluk">Ağırlık</td><td>${sayi(r.toplam_kg, 1)} kg</td></tr><tr><td class="soluk">Parça sayısı</td><td>${r.parca_sayisi}</td></tr></table>`;
+  const kalan = r.denetimler.filter(d => d.sonuc !== 'GEÇTİ');
+  html += `<h2>Denetimler</h2><div class="soluk kucuk" style="margin-bottom:4px">${r.denetimler.length} denetimden ${r.denetimler.length - kalan.length} tanesi geçti.</div><table>`;
+  for (const d of [...kalan, ...r.denetimler.filter(d => d.sonuc === 'GEÇTİ')])
+    html += `<tr><td>${esc(d.ad)}<div class="soluk kucuk">${esc(d.aciklama)}</div></td><td class="s"><span class="sonuc-${d.sonuc}">${esc(d.deger)}</span><div class="soluk kucuk">${esc(d.sinir)}</div></td></tr>`;
+  html += `</table><h2>Parça listesi</h2><table><tr><th>No</th><th>Tanım</th><th class="s">Adet</th><th class="s">kg</th></tr>`;
+  for (const e of r.malzeme_listesi || []) html += `<tr><td>${e.no}</td><td>${esc(e.tanim)}${e.boy_mm ? `<div class="soluk kucuk">boy ${e.boy_mm} mm</div>` : ''}</td><td class="s">${e.adet}</td><td class="s">${e.toplam_kg}</td></tr>`;
+  html += `</table>`;
+  if (r.varsayimlar && r.varsayimlar.length) html += `<h2>Kabuller</h2><ul class="soluk kucuk" style="margin:0;padding-left:18px">` + r.varsayimlar.map(v => `<li>${esc(v)}</li>`).join('') + `</ul>`;
+  $('s_ozet').innerHTML = html;
+}
+function dosyaYaz(r, kok) {
+  const dosyalar = (r.dosyalar || []).filter(d => !/teklif/i.test(d.dosya));
+  $('s_dosya').innerHTML = `<h2>Teknik resim</h2><a href="${kok}teknik_resim.pdf" target="_blank" title="PDF olarak aç"><img id="resim" src="${kok}teknik_resim.svg?${Date.now()}" alt="Teknik resim önizlemesi"></a>
+    <h2>Dosyalar</h2>` + dosyalar.map(d => `<a class="dosya" href="${kok}${d.dosya}" target="_blank">${esc(d.ad)}</a>`).join('');
 }
 
 $('gonder').onclick = cumleGonder;
-$('yeniden').onclick = () => { if (!sonCumle) sonCumle = 'Formdan girilen değerler'; tasarla(); };
-$('cumle').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) cumleGonder(); });
+$('yeniden').onclick = () => { if (!sonCumle) sonCumle = 'Formdan girilen değerler'; $('sohbet').innerHTML = ''; tasarla(); };
+$('cumle').addEventListener('keydown', e => { if (e.key === 'Enter') cumleGonder(); });
+
+// Kurulmuş bir tasarımı adresten açar: ?ac=cikti/<ad>/<seçenek>/
+const ac = new URLSearchParams(location.search).get('ac');
+if (ac) {
+  try { const k = '/' + ac.replace(/^\/+|\/+$/g, '') + '/'; const r = await (await fetch(k + 'rapor.json')).json(); await goster(r, k); }
+  catch (e) { msj('hata', 'Tasarım açılamadı: ' + esc(e.message)); }
+}
 window.__hazir = true;
 </script>
 </body>

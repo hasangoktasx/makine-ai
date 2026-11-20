@@ -5,7 +5,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from .sayfa import yazi_tipi
 
@@ -89,10 +89,35 @@ def yaz(rapor, ozellikler, varsayimlar, onizleme, yol):
     if m["fiyati_olmayan"]:
         akis.append(Paragraph("Fiyatı tanımlı olmayan kalemler: " + _kacis("; ".join(m["fiyati_olmayan"])), U))
 
+    tr = rapor.get("tarama")
+    if tr and len(tr["secenekler"]) > 1:
+        # Aynı ihtiyaç için diğer seçenekler: müşteri fiyat ile yük yedeği arasında seçebilsin
+        akis.append(Paragraph("Seçenekler", B))
+        akis.append(Paragraph("Aynı ihtiyacı karşılayan, hepsi hesap denetimlerinden geçmiş seçenekler. Yük yedeği, "
+                              "birim yük kaç katına çıkana kadar aynı makinenin bütün denetimleri geçtiğini gösterir.", N))
+        satirlar = [["Seçenek", "Yapı", "Ağırlık", "Yük yedeği", "Fiyat (KDV hariç)"]]
+        for k in tr["secenekler"]:
+            bu = k["no"] == rapor.get("aday_no")
+            stil = K if bu else N
+            satirlar.append([Paragraph(_kacis(k["ad"]) + (" (bu teklif)" if bu else ""), stil),
+                             Paragraph(_kacis(k["ozet"]), N), f"{k['kg']:g} kg",
+                             f"×{k['yedek']:g}" + ("+" if k["sinirlayan"] is None else ""),
+                             Paragraph(tl(k["fiyat"]), KS if bu else ParagraphStyle("sg", parent=N, alignment=2))])
+        akis.append(Spacer(1, 1.5 * mm))
+        akis.append(tablo(satirlar, [30 * mm, 76 * mm, 18 * mm, 18 * mm, 28 * mm], sag=(2, 3, 4)))
+
     gecen = sum(1 for d in rapor["denetimler"] if d["sonuc"] == "GEÇTİ")
     akis.append(Paragraph("Tasarım denetimi", B))
-    akis.append(Paragraph(f"Tasarım {len(rapor['denetimler'])} otomatik denetimden geçirildi; {gecen} tanesi geçti. "
-                          f"Sistem sonuca {len(rapor['turlar'])} turda ulaştı.", N))
+    if tr:
+        akis.append(Paragraph(
+            f"Sistem bu ihtiyaç için {tr['denenen']} farklı birleşimi (rulo, adım, yan profil, ayak, istasyon sayısı, "
+            f"motor) hesapla denedi; {tr['gecerli']} tanesi bütün hesap denetimlerini geçti. Bu teklif "
+            f"“{_kacis(rapor['secenek']['ad'])}” seçeneği içindir ({_kacis(rapor['secenek']['aciklama'])}). Seçilen "
+            f"tasarımın 3B modeli kuruldu ve {len(rapor['denetimler'])} otomatik denetimden geçirildi; "
+            f"{gecen} tanesi geçti.", N))
+    else:
+        akis.append(Paragraph(f"Tasarım {len(rapor['denetimler'])} otomatik denetimden geçirildi; {gecen} tanesi "
+                              f"geçti. Sistem sonuca {len(rapor['turlar'])} turda ulaştı.", N))
     for t in rapor["turlar"]:
         if t.get("duzeltme"):
             akis.append(Paragraph(f"• Tur {t['tur']}: {_kacis(t['duzeltme'])}", N))
@@ -100,12 +125,14 @@ def yaz(rapor, ozellikler, varsayimlar, onizleme, yol):
     for v in varsayimlar:
         akis.append(Paragraph("• " + _kacis(v), N))
 
-    akis.append(Paragraph("Koşullar", B))
-    akis.append(tablo([["Teslim süresi", "……… iş günü"], ["Ödeme", "………………"], ["Teklif geçerliliği", "……… gün"],
-                       ["Montaj ve nakliye", "Dahil değildir / dahildir"]], [50 * mm, 120 * mm], baslik=False))
-    akis += [Spacer(1, 3 * mm),
-             Paragraph("Bu teklif ve ekindeki tasarım otomatik üretilmiştir; imalattan önce bir makine mühendisi "
-                       "tarafından kontrol edilmelidir.", N)]
+    # Koşullar tek parça kalır: tablonun son satırı tek başına yeni sayfaya düşmesin
+    akis.append(KeepTogether([
+        Paragraph("Koşullar", B),
+        tablo([["Teslim süresi", "……… iş günü"], ["Ödeme", "………………"], ["Teklif geçerliliği", "……… gün"],
+               ["Montaj ve nakliye", "Dahil değildir / dahildir"]], [50 * mm, 120 * mm], baslik=False),
+        Spacer(1, 3 * mm),
+        Paragraph("Bu teklif ve ekindeki tasarım otomatik üretilmiştir; imalattan önce bir makine mühendisi "
+                  "tarafından kontrol edilmelidir.", N)]))
 
     SimpleDocTemplate(str(yol), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=16 * mm,
                       bottomMargin=16 * mm, title=f"Teklif — {rapor['ad']}").build(akis)

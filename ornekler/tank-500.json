@@ -1,0 +1,10 @@
+{
+  "ad": "tank-500",
+  "cumle": "500 litre ısıtmalı karıştırıcılı tank, 80 dereceye 2 saatte ısıtacak, boşaltma yüksekliği 40 cm.",
+  "paket": "karistirici_tank",
+  "hacim": 500,
+  "sicaklik": 80,
+  "isinma": 120,
+  "yogunluk": 1000,
+  "bosaltma": 400
+}

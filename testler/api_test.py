@@ -1,13 +1,15 @@
 import json
+import os
 import sys
 import time
 import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8")
+ADRES = os.environ.get("ADRES", "http://127.0.0.1:8770")
 
 
 def post(yol, veri):
-    r = urllib.request.Request("http://127.0.0.1:8770" + yol, data=json.dumps(veri).encode("utf-8"),
+    r = urllib.request.Request(ADRES + yol, data=json.dumps(veri).encode("utf-8"),
                                headers={"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(r, timeout=400))
 
